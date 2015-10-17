@@ -34,9 +34,13 @@ If that command fails, it's likely because `ssh` isn't open on the master. You c
 
 After the proxy has started, you need to open up Chrome with the proxy:
 ```
-/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome  --proxy-server='socks5://localhost:12340' --host-resolver-rules='MAP * 0.0.0.0, EXCLUDE localhost' --user-data-dir=/tmp/bdutil-socksproxy/cluster-1-m http://my-highmem-cluster-m:8088 http://my-highmem-cluster-m:50070
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome  \
+  --proxy-server='socks5://localhost:12340' \
+  --host-resolver-rules='MAP * 0.0.0.0, EXCLUDE localhost' \
+  --user-data-dir=/tmp/bdutil-socksproxy/my-highmem-cluster-m \
+    http://my-highmem-cluster-m:8088 http://my-highmem-cluster-m:50070
 ```
-That'll open up the Hadoop master page and the cluster page. You can see currently running Spark jobs on the Hadoop master page.
+That'll open up the Hadoop master page and the cluster status page. You can see currently running Spark jobs on the Hadoop master page.
 
 There is more document about setting up the proxy [here](https://cloud.google.com/dataproc/cluster-web-interfaces). 
 
