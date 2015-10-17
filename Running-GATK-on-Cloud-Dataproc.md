@@ -1,5 +1,5 @@
 # Google Clould Dataproc
-[Google Cloud Dataproc](https://cloud.google.com/dataproc/) is a Hadoop and Spark as a service offering from Google. Dataproc is the currently recommended way of running GATK4 if you don't have an on premises Hadoop/Spark cluster.
+[Google Cloud Dataproc](https://cloud.google.com/dataproc/) is a Hadoop and Spark as a service offering from Google. Dataproc is the recommended way of running GATK4 if you don't have an on premises Hadoop/Spark cluster.
 
 
 ## Getting started
