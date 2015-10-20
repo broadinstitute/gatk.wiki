@@ -28,7 +28,7 @@ To get to Spark and Hadoop webpages for your Dataproc cluster, you'll need to se
 
 First, clone [bdutil](https://github.com/GoogleCloudPlatform/bdutil) and run,
 ```
-./bdutil -P my-highmem-cluster -z us-central1-a -p my-cloud-project -b my-dataproc-cluster-bucket -e hadoop2 socksproxy 12340
+./bdutil -P <my-highmem-cluster> -z us-central1-a -p <my-cloud-project> -b <cloud-storage-staging-bucket> -e hadoop2 socksproxy 12340
 ```
 If that command fails, it's likely because `ssh` isn't open on the master. You can open it by adding a firewall rule to open port 22 on the master for your IP.
 
@@ -37,8 +37,8 @@ After the proxy has started, you need to open up Chrome with the proxy:
 /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome  \
   --proxy-server='socks5://localhost:12340' \
   --host-resolver-rules='MAP * 0.0.0.0, EXCLUDE localhost' \
-  --user-data-dir=/tmp/bdutil-socksproxy/my-highmem-cluster-m \
-    http://my-highmem-cluster-m:8088 http://my-highmem-cluster-m:50070
+  --user-data-dir=/tmp/bdutil-socksproxy/<my-highmem-cluster>-m \
+    http://<my-highmem-cluster>-m:8088 http://<my-highmem-cluster>-m:50070
 ```
 That'll open up the Hadoop master page and the cluster status page. You can see currently running Spark jobs on the Hadoop master page.
 
