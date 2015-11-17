@@ -18,8 +18,8 @@ gcloud beta dataproc jobs submit spark \
   --class org.broadinstitute.hellbender.Main \
   --jar build/libs/gatk-all-4.pre-alpha-7-*-SNAPSHOT-spark.jar \
   SortBamSpark \
-  -I gs://jpmartin/hellbender-test-inputs/CEUTrio.HiSeq.WGS.b37.ch20.4m-6m.NA12878.bam \
-  -O gs://my-bucket/my-sorted-bam.bam \
+  -I gs://<my-bucket>/<my-unsorted-bam.bam> \
+  -O gs://<my-bucket>/<my-sorted-bam.bam> \
   --sparkMaster yarn-client
 ```
 
