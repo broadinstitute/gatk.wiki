@@ -30,7 +30,7 @@ First, clone [bdutil](https://github.com/GoogleCloudPlatform/bdutil) and run,
 ```
 ./bdutil -P <my-highmem-cluster> -z us-central1-a -p <my-cloud-project> -b <cloud-storage-staging-bucket> -e hadoop2 socksproxy 12340
 ```
-If that command fails, it's likely because `ssh` isn't open on the master. You can open it by adding a firewall rule to open port 22 on the master for your IP.
+If that command fails, it's likely because `ssh` isn't open on the master. You can open it by adding a firewall rule to open port 22 on the master for your IP<sup>1</sup>.
 
 After the proxy has started, you need to open up Chrome with the proxy:
 ```
@@ -44,3 +44,5 @@ That'll open up the Hadoop master page and the cluster status page. You can see 
 
 There is more document about setting up the proxy [here](https://cloud.google.com/dataproc/cluster-web-interfaces). 
 
+<sup>1</sup> [Google Developers Console](https://console.developers.google.com/) > Compute Engine > VM Instances > `<my-highmem-cluster>-m`.
+On the page for `<my-highmem-cluster>-m`, Find a link to the network your VM is using and look for a firewall rule that has tcp:22, say `all-ssh`. If that rule has a specific target tag, add it to the Tags on the page for your master VM.
