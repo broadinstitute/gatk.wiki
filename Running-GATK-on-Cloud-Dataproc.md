@@ -15,7 +15,6 @@ Next, use `gcloud beta dataproc`, see documentation [here](https://cloud.google.
 gcloud beta dataproc jobs submit spark \
   --cluster my-highmem-cluster \
   --properties spark.executor.memory=19g,spark.executor.cores=3 \
-  --class org.broadinstitute.hellbender.Main \
   --jar build/libs/gatk-all-4.pre-alpha-7-*-SNAPSHOT-spark.jar \
   SortBamSpark \
   -I gs://<my-bucket>/<my-unsorted-bam.bam> \
