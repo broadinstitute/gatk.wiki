@@ -1,28 +1,5 @@
-# Google Clould Dataproc
-[Google Cloud Dataproc](https://cloud.google.com/dataproc/) is a Hadoop and Spark as a service offering from Google. Dataproc is the recommended way of running GATK4 if you don't have an on premises Hadoop/Spark cluster.
+## Watching the job in the Spark Master UI on Google Cloud Dataproc
 
-
-## Getting started
-You should start by bringing up a cluster in your project, which is easy to do using the [Google Cloud Platform UI](https://cloud.google.com/dataproc/create-cluster#using_the_cloud_dataproc_ui). We suggest using n1-highmem-4 nodes as GATK4, like many computational biology workloads, requires a significant amount of RAM.
-
-## Submitting a job
-To submit a job to your cluster, first build the spark Jar,
-```
-gradle sparkJar
-```
-Next, use `gcloud beta dataproc`, see documentation [here](https://cloud.google.com/sdk/gcloud/reference/beta/dataproc/jobs/submit/spark). Here is an example command,
-```
-gcloud beta dataproc jobs submit spark \
-  --cluster my-highmem-cluster \
-  --properties spark.executor.memory=19g,spark.executor.cores=3 \
-  --jar build/libs/gatk-all-4.pre-alpha-7-*-SNAPSHOT-spark.jar \
-  SortBamSpark \
-  -I gs://<my-bucket>/<my-unsorted-bam.bam> \
-  -O gs://<my-bucket>/<my-sorted-bam.bam> \
-  --sparkMaster yarn-client
-```
-
-## Watching the job in the Spark Master UI
 To get to Spark and Hadoop webpages for your Dataproc cluster, you'll need to set up a proxy from your computer to the cluster and use a web browser configured to use that proxy. If that sounds complicated, good news, there are a few simple commands to do all of that work for you.
 
 First, clone [bdutil](https://github.com/GoogleCloudPlatform/bdutil) and run,
