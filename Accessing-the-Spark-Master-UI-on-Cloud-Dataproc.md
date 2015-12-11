@@ -1,5 +1,3 @@
-## Watching the job in the Spark Master UI on Google Cloud Dataproc
-
 To get to Spark and Hadoop webpages for your Dataproc cluster, you'll need to set up a proxy from your computer to the cluster and use a web browser configured to use that proxy. If that sounds complicated, good news, there are a few simple commands to do all of that work for you.
 
 First, clone [bdutil](https://github.com/GoogleCloudPlatform/bdutil) and run,
