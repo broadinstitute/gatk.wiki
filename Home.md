@@ -2,6 +2,10 @@ Welcome to the gatk-protected wiki!
 
 This wiki will host the developer docs relevant to the GATK framework and public tools starting with version 4.
 
+### Project overview and quickstart guide
+
+Please see the [README](https://github.com/broadinstitute/gatk/blob/master/README.md) for the most up-to-date information.
+
 ### End-user documentation
 
 For end-user documentation, please see the [GATK 4 documentation forum](http://gatkforums.broadinstitute.org/categories/gatk-4-alpha).
