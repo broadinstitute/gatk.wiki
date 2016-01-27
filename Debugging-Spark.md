@@ -7,7 +7,7 @@ Append the following to your spark submit (or gatk-launch) options:
 replace 5005 with a different available port if necessary
 
 ```
---driver-java-options -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005```
+--driver-java-options -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005
 ```
 
 This will suspend the driver until it gets a remote connection from intellij.
