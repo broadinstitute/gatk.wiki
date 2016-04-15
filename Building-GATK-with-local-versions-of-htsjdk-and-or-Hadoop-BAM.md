@@ -1,3 +1,5 @@
+Note: the htsjdk part of this mostly describes workarounds that are only necessary due to https://github.com/samtools/htsjdk/issues/573. When thats fixed and we can do a local publish for htsjdk, much of this won't be  necessary.
+
 #To build GATK with a locally built htsjdk:
 
 1. Run 'ant htsjdk-jar' on your htsjdk build. This puts the htsjdk jar in '/path_to_htsjdk_repo/htsjdk/dist'.
