@@ -1,4 +1,4 @@
-Welcome to the gatk-protected wiki!
+Welcome to the gatk wiki!
 
 This wiki will host the developer docs relevant to the GATK framework and public tools starting with version 4.
 
