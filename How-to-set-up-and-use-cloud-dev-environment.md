@@ -50,7 +50,7 @@ RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y python && \
     apt-get install -y python3-pip && \
-    apt-get install -y r-base wget curl unzip gcc python-dev python-setuptools emacs git less lynx
+    apt-get install -y r-base wget curl unzip gcc python-dev python-setuptools emacs git less lynx hdfview
  
 #Make sure we're using crcmod in gsutil
 RUN easy_install -U pip
