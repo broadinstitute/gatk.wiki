@@ -15,13 +15,16 @@ Amazon Web Services(AWS): https://aws.amazon.com/
 
 And now for the details...
 
-Prepare the Configuration files:
+-Prepare the Configuration files:
+
 Let's assume you've provided your charge card to the cloud provider and you have an account.  
 
+-GCE
 For GCE you'll need your ProjectID, serviceID, JSON key, and ssh.key file.  You'll also have to decide what region you want to use, the example uses us-east1
 With these parameters edit the configuration file found here with your values:
 https://github.com/git4impatient/GATK4onCloudera/blob/master/clouderaDirectorGoogleCloud.conf
 
+-AWS
 For AWS you'll need your accessKeyId, secretAccessKey, subnetId, region, securityGroupsIds, ssh.pem file. Please note when creating a VPC make sure you use the "VPC Wizard."  Do not select "create vpc" as this will make for routing problems as you work on your cluster.
 With these parameters edit the configuration file found here with your values:
 https://github.com/git4impatient/GATK4onCloudera/blob/master/ClouderaDirectorAWS_Cluster.conf
