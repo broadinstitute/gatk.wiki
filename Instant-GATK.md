@@ -1,4 +1,37 @@
 instant (almost) gatk
 
-    #/usr/bin/bash
-    echo hello world
+This outlines how to create a Cloudera cluster in the cloud.  You would do this if you want to do analysis with GATK but lack a compute environment of your own.  
+
+The steps are as follows:
+- Create an account with the cloud provider of your choice, for example:
+Google Compute Engine(GCE): https://cloud.google.com/compute/
+Amazon Web Services(AWS): https://aws.amazon.com/
+- Prepare the configuration files
+- Create a virtual computer in the cloud
+- Log into that node and run the appropriate cluster creation script
+- Upgrade the cluster to Java8
+- Install GATK4
+- Solve your genomic challenge with GATK :-)
+
+And now for the details...
+
+Prepare the Configuration files:
+Let's assume you've provided your charge card to the cloud provider and you have an account.  
+
+For GCE you'll need your ProjectID, serviceID, JSON key, and ssh.key file.  You'll also have to decide what region you want to use, the example uses us-east1
+With these parameters edit the configuration file found here with your values:
+https://github.com/git4impatient/GATK4onCloudera/blob/master/clouderaDirectorGoogleCloud.conf
+
+For AWS you'll need your accessKeyId, secretAccessKey, subnetId, region, securityGroupsIds, ssh.pem file. Please note when creating a VPC make sure you use the "VPC Wizard."  Do not select "create vpc" as this will make for routing problems as you work on your cluster.
+With these parameters edit the configuration file found here with your values:
+https://github.com/git4impatient/GATK4onCloudera/blob/master/ClouderaDirectorAWS_Cluster.conf
+
+- Create a virtual computer in the cloud
+
+- Log into that node and run the appropriate cluster creation script
+
+- Upgrade the cluster to Java8
+- Install GATK4
+
+- Solve your genomic challenge with GATK :-)
+This is left as an exercise for the reader (sorry, this is Marty humor)
