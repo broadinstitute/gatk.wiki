@@ -37,9 +37,15 @@ This doesn't need to be a large instance.  Two cores, 8 gig ram, 15gig root file
 
 Create this computer using the admin console of GCE or AWS. 
 
+If you are running Linux locally you don't have to create the remote node to instantiate the cluster.  Just install Cloudera Director locally, and then run the bootstrap command.  This is documented in the "go" script.  Effectively you are running "go" from your local machine.
+https://github.com/git4impatient/GATK4onCloudera/blob/master/go_script_to_create_cluster.sh
+
 - Log into that node and run the appropriate cluster creation script
 
-You'll need to upload the cluster.conf file you edited with your values above, the script called "go", and the private SSH key. With those in place, and the .conf file edited to point to the location of the ssh private key just type in:
+You'll need to upload the cluster.conf file you edited with your values above, the script called "go", and the private SSH key. 
+The "go" script is found here: https://github.com/git4impatient/GATK4onCloudera/blob/master/go_script_to_create_cluster.sh
+
+With those in place, and the .conf file edited to point to the location of the ssh private key just type in:
 
 go
 
