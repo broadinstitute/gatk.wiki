@@ -35,6 +35,8 @@ https://github.com/git4impatient/GATK4onCloudera/blob/master/ClouderaDirectorAWS
 
 This doesn't need to be a large instance.  Two cores, 8 gig ram, 15gig root filesystem. You can find the supported Linux OS list here: https://www.cloudera.com/documentation/director/latest/topics/director_deployment_requirements.html
 
+Create this computer using the admin console of GCE or AWS. 
+
 - Log into that node and run the appropriate cluster creation script
 
 You'll need to upload the cluster.conf file you edited with your values above, the script called "go", and the private SSH key. With those in place, and the .conf file edited to point to the location of the ssh private key just type in:
@@ -51,4 +53,14 @@ https://github.com/git4impatient/GATK4onCloudera/blob/master/commandLineWorkingS
 There are less than 100 lines in the script/working session and many of them are comments. I'd suggest cutting and pasting to the command line.  If you are uncertain about what a particular command is doing it would be a good idea to get help.
 
 - Solve your genomic challenge with GATK :-)
+
 This is left as an exercise for the reader (sorry, this is Marty humor)
+
+- What's next?
+
+Azure documentation, the process is very similar
+
+- Reference Materials
+
+Cloudera Director Documentation:
+https://www.cloudera.com/documentation/director/latest/topics/director_intro.html
