@@ -50,13 +50,13 @@ You will have time for the libation of your choice.  GCE finishes in between 30 
 Log into one of the worker nodes in the cluster, I typically use the last-created-node shown in the cloud console.  The steps for Java8 and GATK4 are documented here:
 https://github.com/git4impatient/GATK4onCloudera/blob/master/commandLineWorkingSession
 
-There are less than 100 lines in the script/working session and many of them are comments. I'd suggest cutting and pasting to the command line.  If you are uncertain about what a particular command is doing it would be a good idea to get help.
+There are less than 100 lines in the script/working session and many of them are comments. I'd suggest cutting and pasting to the command line.  If you are uncertain about what a particular command is doing it would be a good idea to get help from someone with Linux skills.  Cloudera help is available here: http://community.cloudera.com/ and of course there is subscription support: http://www.cloudera.com/services-support.html
 
 - Solve your genomic challenge with GATK :-)
 
 This is left as an exercise for the reader (sorry, this is Marty humor)
 
-- What's next?
+- What's next for this post?
 
 Azure documentation, the process is very similar
 
