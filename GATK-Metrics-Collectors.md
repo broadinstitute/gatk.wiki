@@ -1,6 +1,4 @@
 
-#GATK Metrics Collectors
-
 GATK metrics collectors aggregate descriptive statistics and/or summaries of collections of GATK reads. There are two types of collectors: single-level collectors that track aggregate data for all reads, and multi-level collectors that aggregate data for all reads as well as finer levels of granularity:-sample -library -read group
 
 Each collector, whether single or multi-level, needs to be able to run from within four different contexts:
