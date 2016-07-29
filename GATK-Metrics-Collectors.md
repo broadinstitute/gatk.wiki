@@ -60,14 +60,14 @@ In a single-level collector, the XMetrics class serves as both the container for
 - represents data extracted from a single read for this metric type
 - used as a type parameter for `org.broadinstitute.hellbender.metrics.MultiLevelReducibleCollector`
 
+The following schematic shows the general relationships of these collector component classes in the context of various tools, with the arrows indicating a "delegates to" relationship via composition or inheritance: 
+
+![Metrics Components](https://cloud.githubusercontent.com/assets/10062863/17263120/35e92a26-55ad-11e6-8da7-4fcbe50a0674.jpg)
+
 ##Notes on Parallel Metrics Collection and Combine Methods
 
 - Some metrics may not be easily parallelizable. Collectors should only use this framework if the results of the metrics can be logically combined from aggregate data collected in a parallel from multiple Spark partitions with full fidelity. 
 - The combine methods described above are only called by the framework when the collector is being run in parallel from a Spark context. Standalone tools process records serially and do not require combine functionality.
-
-The following schematic shows the general relationships of these collector component classes in the context of various tools, with the arrows indicating a "delegates to" relationship via composition or inheritance: 
-
-![Metrics Components](https://cloud.githubusercontent.com/assets/10062863/17263120/35e92a26-55ad-11e6-8da7-4fcbe50a0674.jpg)
 
 The general lifecycle of a Spark collector (XMetricsCollectorSpark in the diagram above) looks like this:  
 
