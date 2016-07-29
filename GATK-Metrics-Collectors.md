@@ -68,3 +68,16 @@ In a single-level collector, the XMetrics class serves as both the container for
 The following schematic shows the general relationships of these collector component classes in the context of various tools, with the arrows indicating a "delegates to" relationship via composition or inheritance: 
 
 ![Metrics Components](https://cloud.githubusercontent.com/assets/10062863/17263120/35e92a26-55ad-11e6-8da7-4fcbe50a0674.jpg)
+
+The general lifecycle of a Spark collector (XMetricsCollectorSpark in the diagram above) looks like this:  
+`CollectorType collector = new CollectorType<CollectorArgType>() 
+CollectorArgType args = // get metric-specific input arguments
+// pass the input arguments to the collector for initialization 
+collector.initialize(args);  
+     ReadFilter filter == collector.getReadFilter(samFileHeader);
+      collector.collectMetrics( 
+         getReads().filter(filter), 
+         samFileHeader 
+     );
+      collector.saveMetrics(getReadSourceName(), getAuthHolder()); 
+`
