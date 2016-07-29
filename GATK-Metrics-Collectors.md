@@ -67,4 +67,4 @@ In a single-level collector, the XMetrics class serves as both the container for
 
 The following schematic shows the general relationships of these collector component classes in the context of various tools, with the arrows indicating a "delegates to" relationship via composition or inheritance: 
 
-[link to be inserted]
+![Metrics Components](https://cloud.githubusercontent.com/assets/10062863/17263120/35e92a26-55ad-11e6-8da7-4fcbe50a0674.jpg)
