@@ -21,7 +21,14 @@ Let's assume you've provided your charge card to the cloud provider and you have
 
 -GCE
 
-For GCE you'll need your ProjectID, serviceID, JSON key, and ssh.key file.  You'll also have to decide what region you want to use, the example uses us-east1
+For GCE you'll need your ProjectID, serviceID, JSON key, and ssh.key file.  
+The projectID is found here:
+
+The serviceID is generated here:
+
+The ssh.key file is generated here:
+
+You'll also have to decide what region you want to use, the example uses us-east1
 With these parameters copy the configuration file found here and update with your values:
 https://github.com/git4impatient/GATK4onCloudera/blob/master/clouderaDirectorGoogleCloud.conf
 
@@ -36,6 +43,9 @@ https://github.com/git4impatient/GATK4onCloudera/blob/master/ClouderaDirectorAWS
 This doesn't need to be a large instance.  Two cores, 8 gig ram, 15gig root filesystem. You can find the supported Linux OS list here: https://www.cloudera.com/documentation/director/latest/topics/director_deployment_requirements.html
 
 Create this computer using the admin console of GCE or AWS. 
+
+For GCE your screen will look like this.  Note the use of Ce
+
 
 If you are running Linux locally you don't have to create the remote node to instantiate the cluster.  Just install Cloudera Director locally, and then run the bootstrap command.  This is documented in the "go" script.  Effectively you are running "go" from your local machine.
 https://github.com/git4impatient/GATK4onCloudera/blob/master/go_script_to_create_cluster.sh
