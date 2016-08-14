@@ -23,7 +23,8 @@ Let's assume you've provided your charge card to the cloud provider and you have
 
 For GCE you'll need your ProjectID, serviceID, JSON key, and ssh.key file.  
 The projectID is found here:
-![](http://localhost/projectname.jpg)
+
+
 The serviceID is generated here:
 
 The ssh.key file is generated here:
