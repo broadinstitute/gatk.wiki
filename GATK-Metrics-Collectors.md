@@ -1,18 +1,22 @@
 
-GATK metrics collectors aggregate descriptive statistics and/or summaries of collections of GATK reads. There are two types of collectors: single-level collectors that track aggregate data for all reads, and multi-level collectors that aggregate data for all reads as well as finer levels of granularity:-sample -library -read group
+GATK metrics collectors aggregate descriptive statistics and/or summaries of collections of GATK reads. There are two types of collectors: single-level collectors that track aggregate data for all reads, and multi-level collectors that aggregate data for all reads as well as for finer levels of granularity such as:
+- per sample
+- per library
+- per read group
 
 Each collector, whether single or multi-level, needs to be able to run from within four different contexts:
+* a standalone walker tool
 * a standalone Spark tool
-* a standalone non-Spark walker tool
 * the `org.broadinstitute.hellbender.tools.picard.analysis.CollectMultipleMetrics` walker tool
 * the `org.broadinstitute.hellbender.tools.spark.pipelines.metrics.CollectMultipleMetricsSpark` Spark tool 
 
-In order to share a single implementation across all of these contexts, and to separate acquisition of a Spark RDD from the processing of the RDD, GATK contains a metrics framework which prescribes a set of component classes for metrics collectors. These classes are described below. The GATK code base contains example collectors and code in the `org.broadinstitute.hellbender.tools.examples.metrics.single` and `org.broadinstitute.hellbender.tools.examples.metrics.multi` packages.
+In order to share a single implementation of a given metric across all of these contexts, GATK contains a metrics framework which prescribes a set of component classes for factoring metrics implementations. This helps to separate the acquisition of a Spark RDD from the processing of the RDD and the processing of individual reads. These classes are described below. The GATK code base contains example collectors and code in the `org.broadinstitute.hellbender.tools.examples.metrics.single` and `org.broadinstitute.hellbender.tools.examples.metrics.multi` packages.
 
 ##Single-Level Collectors
 
 A single-level collector minimally has the following component classes, where X in the class name represents the specific type of metrics being collected:
-  **XMetrics**
+  
+**XMetrics**
 - container class defining the aggregate metrics being collected
 - extends `htsjdk.samtools.metrics.MetricBase`
 - processes and collects metrics from a single read
