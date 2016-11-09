@@ -14,7 +14,8 @@ In order to share a single implementation of a given metric across all of these 
 
 ##Single-Level Collectors
 
-A single-level collector minimally has the following component classes, where X in the class name represents the specific type of metrics being collected:
+A single-level collector minimally has the following component classes (where "X" in the class name represents the specific type of metrics being collected):
+
   
 **XMetrics**
 - container class defining the aggregate metrics being collected
