@@ -14,8 +14,8 @@ The resulting html and JSON files are placed in a directory named “gatkDoc”.
 
 The documentation generation system relies on annotations that are defined in Barclay:
 
-* `@DocumentedFeature`: Tag classes to be included in documentation. A class must have the @DocumentedFeature annotation in order to appear in the output doc. The @DocumentedFeature annotation may optionally include attribute values for summary, groupName, groupSummary etc.
-* `@CommandLineProgramProperties`: Classes that have this annotation can be included in the doc by just including the `@DocumentedFeature` annotation, with no other attributes. The doc system uses the CommandLineProgramGroup used with `@CommandLineProgramProperties` to include program group information.
+* `@DocumentedFeature`: Tag classes to be included in documentation. A class must have the `@DocumentedFeature` annotation in order to appear in the output doc. The `@DocumentedFeature` annotation may optionally include attribute values for summary, groupName, groupSummary etc.
+* `@CommandLineProgramProperties`: Classes that have this annotation can be included in the doc by just including the `@DocumentedFeature` annotation, with no other attributes. The doc system uses the `CommandLineProgramGroup` used with `@CommandLineProgramProperties` to include program group information.
 * Annotations used for command line parser arguments: `@Argument`, `@Positional`, `@Hidden`, `@Advanced`.
 
 ## Command Line Program Example:
@@ -28,7 +28,7 @@ The documentation generation system relies on annotations that are defined in Ba
 `@DocumentedFeature`
 `public final class PrintReads extends ReadWalker {...`
 
-Since this class has an `@CommandLineProgramProperties` annotation, the @DocumentedFeature annotation is used only to tag the class for inclusion in the docs. The actual attribute values are pulled from the @CommandLineProgramProperties annotation. Any command line arguments for command line programs are also included in the doc.
+Since this class has an `@CommandLineProgramProperties` annotation, the `@DocumentedFeature` annotation is used only to tag the class for inclusion in the docs. The actual attribute values are pulled from the `@CommandLineProgramProperties` annotation. Any command line arguments for command line programs are also included in the doc.
 
 ## Utility Class Example:
 
@@ -40,7 +40,7 @@ Since this class is not a command line program, it has no `@CommandLineProgramPr
 
 ## Documentation Construction and Fallback Rules
 
-The doclet scans all classes included in the documentation run to find those that are annotated with @DocumentedFeature. For any such class, the doc system will attempt to use the attribute values directly from the @DocumentedFeature, but will fallback to the @CommandLineProgramProperties values for attribute that are not set in @DocumentedFeature. The detailed documentation text for these classes are derived from the accompanying class javadoc. The javadoc may also include embedded custom GATK tags (see below).
+The doclet scans all classes included in the documentation run to find those that are annotated with `@DocumentedFeature`. For any such class, the doc system will attempt to use the attribute values directly from the `@DocumentedFeature`, but will fallback to the `@CommandLineProgramProperties` values for attribute that are not set in `@DocumentedFeature`. The detailed documentation text for these classes are derived from the accompanying class javadoc. The javadoc may also include embedded custom GATK tags (see below).
 
 ## Custom JavaDoc Tags
 
