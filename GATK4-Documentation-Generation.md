@@ -6,7 +6,7 @@ GATK online documentation is generated using services provided by the Barclay li
 
 To generate online documentation for GATK, run the documentation generation process by cloning the GATK repository and running the following command:
 
-./gradlew gatkDoc
+>         ./gradlew gatkDoc
 
 The resulting html and JSON files are placed in a directory named “gatkDoc”.
 
