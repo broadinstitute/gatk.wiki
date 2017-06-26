@@ -2,13 +2,18 @@
 
 GATK online documentation is generated using services provided by the Barclay library. The  Barclay services rely on a combination of custom Javadoc doclets; custom FreeMarker templates; Barclay annotations for tagging and annotating command line tools and other classes, and embedded javadoc. The generated documentation, including html files and JSON files for command line tool arguments, is derived by applying a set of rules to extract documentation text from these annotation properties, embedded javadoc, and some custom javadoc tags, described below.
 
-## Running the Documentation Generation Process
+## Running the Tool Documentation Generation Process
 
-To generate online documentation for GATK, run the documentation generation process by cloning the GATK repository and running the following command:
+To generate the tool documentation for GATK, run the documentation generation process by cloning the GATK repository and running the following command:
 
 >         ./gradlew gatkDoc
 
-The resulting html and JSON files are placed in a directory named “gatkDoc”.
+The resulting HTML and JSON files, as well as a CSS stylesheet, are placed in a directory named `gatkDoc` within the build directory. This includes one HTML index file listing all tools, plus one HTML and one JSON file for each documented class containing detailed documentation. The JSON files are meant to provide support for scripting and generating wrappers for using GATK in third-party tools. 
+
+#### Generating the documentation files in PHP format
+
+The documentation can also be generated in PHP format instead of HTML for hosting on a PHP-enabled web server by adding `-PphpDoc` to the build command. 
+
 
 ## Documenting GATK Classes Using Barclay Annotations
 
