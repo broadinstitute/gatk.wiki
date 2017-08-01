@@ -5,6 +5,8 @@
     * [Set up docker and your dockerhub account](#setup_docker)
 * [Releasing GATK4](#releasing)
     * [Before releasing](#before_releasing)
+    * [Writing release notes](#release_notes)
+    * [Preparing your git clone](#preparing_clone)
     * [Releasing to github](#releasing_github)
     * [Releasing to dockerhub](#releasing_dockerhub)
     * [Releasing to maven central](#releasing_maven)
@@ -13,7 +15,7 @@
 
 In order to be able to release GATK4, you first need to perform the following one-time setup tasks:
 
-* <a name="setup_sonatype">Set up your sonatype account</a>
+* <a name="setup_sonatype">**Set up your sonatype account**</a>
 
     * If you don't already have a sonatype account, create one by going to [https://issues.sonatype.org/secure/Signup!default.jspa](https://issues.sonatype.org/secure/Signup!default.jspa).
 
@@ -21,7 +23,7 @@ In order to be able to release GATK4, you first need to perform the following on
 
     * If you don't have `Deploy and UI Upload` permissions for `org.broadinstitute`, you need to request them. Ask someone who already has deployment permission to open a ticket on your behalf at [https://issues.sonatype.org](https://issues.sonatype.org) requesting permissions for you, and comment on the ticket yourself from your sonatype account once it's opened.
 
-* <a name="setup_signingkeys">Set up your signing keys</a>
+* <a name="setup_signingkeys">**Set up your signing keys**</a>
 
     * Download GnuPG from [http://www.gnupg.org/download/](http://www.gnupg.org/download/) if you don't already have it installed.
 
@@ -42,7 +44,7 @@ In order to be able to release GATK4, you first need to perform the following on
 
     * Publish your public key by running `gpg --keyserver hkp://pool.sks-keyservers.net --send-keys YOUR_PUBLIC_KEY_ID`, replacing `YOUR_PUBLIC_KEY_ID` with the key ID for your public key noted above (`4C1B2A36` in the example).
 
-* <a name="setup_gradlecredentials">Set up your credentials in gradle</a>
+* <a name="setup_gradlecredentials">**Set up your credentials in gradle**</a>
 
     * Open `~/.gradle/gradle.properties` in a text editor (creating it if necessary).
 
@@ -58,7 +60,7 @@ In order to be able to release GATK4, you first need to perform the following on
 
     * Save the file.
 
-* <a name="setup_docker">Set up docker and your `dockerhub` account</a>
+* <a name="setup_docker">**Set up docker and your dockerhub account**</a>
 
     * Install docker from [docker.com](https://www.docker.com/), and start the docker daemon.
 
@@ -77,9 +79,35 @@ In order to be able to release GATK4, you first need to perform the following on
 
 After you've performed the one-time setup steps above, here's what you need to do each time you want to release GATK4:
 
-* <a name="before_releasing">Before releasing</a>
+* <a name="before_releasing">**Before releasing**</a>
 
-    * Make sure that all tests are passing on master in travis.
+    * Check with other GATK developers to confirm that it's a good time to release. In particular:
+
+        * Tools and arguments not ready for production use should be marked as `@BetaFeature`
+
+        * If a developer has added unstable functionality to a previously-stable tool, their new functionality should be isolated into a separate code path that's off by default and activated using an argument marked as experimental.
+
+    * Make sure that all tests are passing on master in travis!
+
+* <a name="release_notes">**Writing release notes**</a>
+
+    * Write release notes ***in advance*** and save them in a text editor, otherwise you'll introduce a significant delay in the middle of the release process. 
+
+    * Use a markdown-formatted bulleted list, and include a bullet point for each new feature or bug fix in the release, with a brief summary of the major changes at the top. Consult with other GATK developers if necessary to understand new features/patches. Try to include links to the relevant github issue(s) for each item.
+
+    * You can get a list of the commits since the last release by going to the tag for the *previous* release in [https://github.com/broadinstitute/gatk/releases](https://github.com/broadinstitute/gatk/releases) and clicking the `X commits to master since this release` link. This can form the basis for your release notes.
+
+    * A good way to quickly auto-generate a skeleton for markdown-formatted release notes is by running this command from your GATK4 clone with the latest master checked out:
+
+        ```
+        git log --pretty=oneline PREVIOUS_VERSION..HEAD | grep -v "Merge pull request" | awk '{ $1=""; print "* " $0; }'
+        ```
+
+        Replacing `PREVIOUS_VERSION` with the tag for the previous release
+
+        You'll have to tweak the output of this command to produce the final release notes, as not all commit messages will be sufficiently descriptive, and you'll need to add links to the appropriate github issues.
+
+* <a name="preparing_clone">**Preparing your git clone**</a>
 
     * In your git clone of GATK4, save any uncommitted work and run `git checkout -f master`. Running `git diff HEAD` should produce no output.
 
@@ -87,7 +115,7 @@ After you've performed the one-time setup steps above, here's what you need to d
 
     * Run `./gradlew clean` to clean your build directory.
 
-* <a name="releasing_github">Releasing to github</a>
+* <a name="releasing_github">**Releasing to github**</a>
 
     * Decide on a version number for the new GATK4 release (for example, `4.beta.3`).
 
@@ -103,25 +131,15 @@ After you've performed the one-time setup steps above, here's what you need to d
 
     * Attach the GATK4 release zip file you just created by clicking on the `Attach binaries by dropping them here or  selecting them` link, and navigating to the zip file in the `build/` subdirectory within your GATK4 clone.
 
-    * Write release notes in the text box. Use a markdown-formatted bulleted list, and include a bullet point for each new feature or bug fix. Try to include links to the relevant github issue(s) for each item.
+    * Paste the release notes you wrote earlier into the text box. Look at the markdown preview and make sure that they look reasonable.
 
-        * You can get a list of the commits since the last release by going to the tag for the *previous* release in [https://github.com/broadinstitute/gatk/releases](https://github.com/broadinstitute/gatk/releases) and clicking the `X commits to master since this release` link. This can form the basis for your release notes.
-
-        * A good way to quickly auto-generate markdown-formatted release notes is with this command:
-
-            ```
-            git log --pretty=oneline PREVIOUS_VERSION..NEW_VERSION | grep -v "Merge pull request" | awk '{ $1=""; print "* " $0; }'
-            ```
-
-            Replacing `PREVIOUS_VERSION` and `NEW_VERSION` with the previous and current tags.
-
-    * Once the release notes are done and the zip file has finished uploading to github, click the `Publish Release` button.
+    * Once the zip file has finished uploading to github, click the `Publish Release` button.
 
     * Verify that the new release looks ok in [https://github.com/broadinstitute/gatk/releases](https://github.com/broadinstitute/gatk/releases), and has an attached (non-source-code) GATK4 zip file.
 
-* <a name="releasing_dockerhub">Releasing to dockerhub</a>
+* <a name="releasing_dockerhub">**Releasing to dockerhub**</a>
 
-    * Ensure that the docker daemon is running, and that you still have the latest master checked out, as instructed above. You also need to have done the [github release](#releasing_github) already.
+    * Ensure that the docker daemon is running, and that you still have the latest master checked out, as instructed above. You'll also need to have done the steps for the [github release](#releasing_github) already.
 
     * If you've done a docker release in the past, be sure to delete any old docker staging directories(s) left over in your GATK4 clone. You'll have to use `sudo` to do the deletion.
 
@@ -133,11 +151,11 @@ After you've performed the one-time setup steps above, here's what you need to d
 
     * Add a link to the new image in the release notes you wrote on github.
 
-* <a name="releasing_maven">Releasing to maven central</a>
+* <a name="releasing_maven">**Releasing to maven central**</a>
 
-    * Be sure that you still have the latest master branch commit checked out, as instructed above.
+    * Be sure that you still have the latest master branch commit checked out, as instructed above. You'll also need to have done the steps for the [github release](#releasing_github) already.
 
-    * Check GATK4's dependencies in `build.gradle`. If there are any dependencies on a SNAPSHOT of a library, you can't release to maven central, and should skip the remainder of this section.
+    * Check GATK4's dependencies in `build.gradle`. If there are any dependencies on a **SNAPSHOT** of a library, you can't release to maven central, and should skip the remainder of this section.
 
     * Run `./gradlew clean uploadArchives -Drelease=true`. This builds the release and uploads it to sonatype's staging area.
 
