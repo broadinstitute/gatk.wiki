@@ -143,7 +143,11 @@ After you've performed the one-time setup steps above, here's what you need to d
 
     * If you've done a docker release in the past, be sure to delete any old docker staging directories(s) left over in your GATK4 clone. You'll have to use `sudo` to do the deletion.
 
-    * From the root of your GATK clone, run `sudo bash build_docker.sh -e ${GITHUB_TAG} -p -u -d ${STAGING_DIR}`. Replace `${GITHUB_TAG}` with the tag for your new release that you created above (eg., `4.beta.3`), and `${STAGING_DIR}` with the name of the directory that should be used to build the image. **This directory should either not exist or be empty!**
+    * From the root of your GATK clone, run:
+        ```
+        sudo bash build_docker.sh -e ${GITHUB_TAG} -p -u -d ${STAGING_DIR} 
+        ```
+      Replace `${GITHUB_TAG}` with the tag for your new release that you created above (eg., `4.beta.3`), and `${STAGING_DIR}` with the name of the directory that should be used to build the image. **This directory should either not exist or be empty!**
 
     * When prompted by the script, enter your dockerhub username and password.
 
