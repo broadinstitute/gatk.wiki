@@ -25,7 +25,7 @@ In order to be able to release GATK4, you first need to perform the following on
 
 * <a name="setup_signingkeys">**Set up your signing keys**</a>
 
-    * Download GnuPG from [http://www.gnupg.org/download/](http://www.gnupg.org/download/) if you don't already have it installed.
+    * Download GnuPG from [http://www.gnupg.org/download/](http://www.gnupg.org/download/) if you don't already have it installed. The instructions below apply to GnuPG 1.x, so download the latest 1.x version if possible. The procedure for GnuPG 2.x is likely different.
 
     * Run `gpg --gen-key` to generate a new keypair (*NOTE: on some systems, the `gpg` command will be `gpg1` or `gpg2`*). Select the default values when asked for the kind and the size of the keys, and be sure to specify a passphrase for the keypair.
 
