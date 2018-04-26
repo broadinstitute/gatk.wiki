@@ -145,7 +145,7 @@ After you've performed the one-time setup steps above, here's what you need to d
 
     * From the root of your GATK clone, run:
         ```
-        sudo bash build_docker.sh -e ${GITHUB_TAG} -p -u -d ${STAGING_DIR} 
+        bash build_docker.sh -e ${GITHUB_TAG} -p -u -d ${STAGING_DIR} 
         ```
       Replace `${GITHUB_TAG}` with the tag for your new release that you created above (eg., `4.beta.3`), and `${STAGING_DIR}` with the name of the directory that should be used to build the image. **This directory should either not exist or be empty!**
 
