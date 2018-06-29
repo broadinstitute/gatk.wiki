@@ -73,7 +73,7 @@ In order to be able to release GATK4, you first need to perform the following on
 
     * If you don't already have a `dockerhub` account, create one by going to [hub.docker.com](https://hub.docker.com/)
 
-    * Ask a GATK team member or email Broad IT to obtain push access to the `https://hub.docker.com/r/broadinstitute/gatk/` repository on dockerhub.
+    * Ask a GATK team member or email Broad IT to obtain push access to the `https://hub.docker.com/r/broadinstitute/gatk/` repository on dockerhub, as well as the `us.gcr.io/broad-gatk/gatk` repository on GCR.
 
 ## <a name="releasing">Releasing GATK4</a>
 
