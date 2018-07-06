@@ -75,6 +75,8 @@ In order to be able to release GATK4, you first need to perform the following on
 
     * Make sure you have access to the`https://hub.docker.com/r/broadinstitute/gatk/` repository on dockerhub, as well as the `us.gcr.io/broad-gatk/gatk` [repository on GCR](https://console.cloud.google.com/gcr/images/broad-gatk/US/gatk). Ask to join the `gatk-release` google group, which is used to manage these permissions (you may need to verify that you have been granted access).
 
+    * Enable "Experimental Features" in your Docker settings (Docker -> Preferences -> Daemon).
+
 ## <a name="releasing">Releasing GATK4</a>
 
 After you've performed the one-time setup steps above, here's what you need to do each time you want to release GATK4:
