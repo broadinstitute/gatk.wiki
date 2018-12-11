@@ -8,3 +8,5 @@
 6. push the base image to the official [gatk repo](https://hub.docker.com/r/broadinstitute/gatk) with the right name
 7. update the main docker to point to the official version you just released
 8. wait for tests to pass in travis and merge
+
+You can also upload to [gcr](us.gcr.io/broad-dsde-methods/broad-gatk-snapshots)
