@@ -5,7 +5,7 @@ This document is here at the request of the GATK Communications Team and outline
 - For how to update the [GATK Forum tool documentation](https://software.broadinstitute.org/gatk/documentation/tooldocs/current/) for the latest gatk release, see instead the wiki article [here](https://github.com/broadinstitute/gatk/wiki/How-to-update-gatk-tools-doc-with-latest-version).
 
 ---
-## If you are a researcher requesting documentation updates
+## If you are not currently a contributor and are requesting documentation updates
 
 Please post requests to the GATK forum at [https://gatkforums.broadinstitute.org/gatk/discussions](https://gatkforums.broadinstitute.org/gatk/discussions). The GATK Frontline Support team will consider and process your request on your behalf.
 
