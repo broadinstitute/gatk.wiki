@@ -9,6 +9,8 @@ This document is here at the request of the GATK Communications Team and outline
 
 Please post requests to the GATK forum at [https://gatkforums.broadinstitute.org/gatk/discussions](https://gatkforums.broadinstitute.org/gatk/discussions). The GATK Frontline Support team will consider and process your request on your behalf.
 
+If you are a developer yourself and feel strongly about the updates you want, you may submit a new issue ticket directly at [https://github.com/broadinstitute/gatk/issues](https://github.com/broadinstitute/gatk/issues). Please note it may be a while before a developer sees or considers your request.
+
 ---
 ## If you will directly make documentation updates to the codebase
 Changes should start as an issue ticket discussion with [one of the current developers](https://github.com/broadinstitute/gatk/graphs/contributors) and lead to a pull request (PR) in the respective codebase. An outline of the steps follow.
