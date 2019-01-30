@@ -10,6 +10,7 @@
 <p>./gradlew -PphpDoc gatkDoc</p>
 <p>cd build/docs/gatkdoc</p>
 <p>sed -i -- 's/-SNAPSHOT//g' *</p>
+rm *--
 <p>rm *css</p>
 <p>scp * bgandham@gsaweb:/local/htdocs/gatk/documentation/tooldocs/4.0.12.0/</p>
 
