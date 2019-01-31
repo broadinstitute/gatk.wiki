@@ -28,8 +28,12 @@ These steps presume rudimentary knowledge of [git version control practices](htt
 1. Once Travis checks pass and the reviewer gives the go-ahead, merge changes. The reviewer may request additional changes so expect to iterate over steps 3-9. 
 1. Delete the branch. The master branch and the next release of GATK will reflect updates.
 
-Finally, here is an example set of issue ticket and PR illustrating the outlined process:
+---
+Here is an example set of issue ticket and PR illustrating the outlined process:
 
 - https://github.com/broadinstitute/gatk/issues/5409 
 - https://github.com/broadinstitute/gatk/pull/5601 
 
+And here is an issue ticket with additional details in the context of GATK4.0.0.0 tool document updates.
+
+- https://github.com/broadinstitute/gatk/issues/3853
