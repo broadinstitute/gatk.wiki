@@ -1,7 +1,7 @@
 This document is here at the request of the GATK Communications Team and outlines the general steps involved when updating GATK tool documentation. External contributors may also wish to follow these guidelines. 
 
 - To make changes to Picard tool javadoc, do so in the [_picard_ repository](https://github.com/broadinstitute/picard). A GATK release will reflect the changes in the latest release of Picard. The guidelines should still apply.
-- For javadoc to translate to gatkDoc and ultimately end up on the GATK forum, certain feature tags must be present. See the wiki article [here](https://github.com/broadinstitute/gatk/wiki/GATK4-Documentation-Generation) for details on the Barclay system and its annotations.
+- For javadoc to translate to [gatkDoc](https://github.com/broadinstitute/gatk/blob/master/README.md#gatkdocs) and ultimately end up on the GATK forum, certain feature tags must be present. See the wiki article [here](https://github.com/broadinstitute/gatk/wiki/GATK4-Documentation-Generation) for details on the Barclay system and its annotations.
 - For how to update the [GATK Forum tool documentation](https://software.broadinstitute.org/gatk/documentation/tooldocs/current/) for the latest gatk release, see instead the wiki article [here](https://github.com/broadinstitute/gatk/wiki/How-to-update-gatk-tools-doc-with-latest-version).
 
 ---
