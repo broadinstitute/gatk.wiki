@@ -1,7 +1,7 @@
 # How to update the GATK base docker image:
 
 1. choose a new version number for the base image and manually update the version in `scripts/docker/gatkbase/build_docker_base.sh`
-2. build the gatkbase image using that script and upload it to the [gatk-dev docker repo](https://hub.docker.com/r/broadinstitute/gatk-dev/) or [gcr-gatk-snapshots](us.gcr.io/broad-dsde-methods/broad-gatk-snapshots)
+2. build the gatkbase image using that script and upload it to the [gatk-dev docker repo](https://hub.docker.com/r/broadinstitute/gatk-dev/) or gcr-gatk-snapshots (`us.gcr.io/broad-dsde-methods/broad-gatk-snapshots`)
    * cd to scripts/docker/gatkbase
    * run `./build_docker_base.sh`
    * `docker tag broadinstitute/gatk-dev:your-version-rc1` or whatever the correct tag is for where you want it uploaded
