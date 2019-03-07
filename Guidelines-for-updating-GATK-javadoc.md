@@ -37,3 +37,8 @@ Here is an example set of issue ticket and PR illustrating the outlined process:
 And here is an issue ticket with additional details in the context of GATK4.0.0.0 tool document updates.
 
 - https://github.com/broadinstitute/gatk/issues/3853
+
+---
+## ERRATA
+
+1. LaTeX rendering use e.g. `<img src="http://latex.codecogs.com/svg.latex?$$ refRatio = \frac{min(X[0][0], X[0][1])}{max(X[0][0], X[0][1])} $$" border="0"/>` as illustrated in https://github.com/broadinstitute/gatk/pull/5703. The equation starts and ends with `$$`.
