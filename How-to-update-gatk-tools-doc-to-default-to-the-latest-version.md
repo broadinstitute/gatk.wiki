@@ -3,7 +3,9 @@
 1. Login to gsaweb server. If you do not have access this server you can have BITS provide it to you. 
 `ssh gsaweb`
 The various versions of GATK are in the folder "/local/htdocs/gatk/documentation/tooldocs/". In case you want to revert the tool docs to an earlier version
+
 `cd /local/htdocs/gatk/documentation/tooldocs/`
+
 `mkdir 4.0.12.0`
 
 2. Steps to run locally
