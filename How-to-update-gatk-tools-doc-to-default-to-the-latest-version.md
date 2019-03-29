@@ -1,10 +1,10 @@
 # Steps to run on gsaweb server
 
-1. Login to gsaweb server. If you do not have access this server you can have BITS provide it to you. 
+Login to gsaweb server. If you do not have access this server you can have BITS provide it to you. 
 
 `ssh gsaweb`
 
-The various versions of GATK are in the folder "/local/htdocs/gatk/documentation/tooldocs/". In case you want to revert the tool docs to an earlier version
+The various versions of GATK are in the folder "/local/htdocs/gatk/documentation/tooldocs/". In case you want to revert the tool docs to an earlier version, jump to the last step "Steps to run on gsaweb server" and create a soft link to that particular version.
 
 `cd /local/htdocs/gatk/documentation/tooldocs/`
 
@@ -12,7 +12,7 @@ The various versions of GATK are in the folder "/local/htdocs/gatk/documentation
 
 # Steps to run locally
 
-2. In your local machine run the following steps. To be able to perform the following git commands, ensure that you have git initialized and clone the GATK repo in the CWD(current working directory).
+In your local machine run the following steps. To be able to perform the following git commands, ensure that you have git initialized and clone the GATK repo in the CWD(current working directory).
 
 `git tag` #gives you a list of all point releases, ensure they are all uptodate with the versions in tool docs
 
@@ -32,7 +32,7 @@ The various versions of GATK are in the folder "/local/htdocs/gatk/documentation
 
 `scp * bgandham@gsaweb:/local/htdocs/gatk/documentation/tooldocs/4.0.12.0/` #copy all the php files to gsaweb server
 
-3. # Steps to run on gsaweb server
+# Steps to run on gsaweb server
 
 `unlink current` #this will unlink the last version the tool docs is tethered to
 
