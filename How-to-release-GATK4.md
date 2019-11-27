@@ -107,7 +107,56 @@ After you've performed the one-time setup steps above, here's what you need to d
 
         Replacing `PREVIOUS_VERSION` with the tag for the previous release
 
+        The following does the same but looks up the last tag automatically.
+
+        ```
+        git log --pretty=oneline --no-merges $(git describe --abbrev=0)..HEAD | awk '{ $1=""; print "* " $0; }'
+        ```
+
         You'll have to tweak the output of this command to produce the final release notes, as not all commit messages will be sufficiently descriptive, and you'll need to add links to the appropriate github issues.
+
+       This template may be helpful in formatting the notes.
+
+
+       ```
+       **Download release:** [gatk-VERSION.zip](https://github.com/broadinstitute/gatk/releases/download/VERSION/gatk-VERSION.zip)
+       **Docker image:** [https://hub.docker.com/r/broadinstitute/gatk/](https://hub.docker.com/r/broadinstitute/gatk/)
+       **Highlights of the VERSION release:**
+       --------------------------------------
+       * 
+       **Full list of changes:**
+       -------------------------
+       * **New Tools**
+           * 
+       * **HaplotypeCaller**
+           * 
+           
+       * **Mutect2**
+           * 
+           
+       * **Joint Calling**
+           * 
+           
+       * **Funcotator**
+           * 
+           
+       * **Mitochondrial pipeline** 
+           * 
+       * **CNV Calling**
+           * 
+           
+       * **SV Calling**
+           *
+           
+       * **Miscellaneous Changes**
+           * 
+           
+       * **Documentation**
+           * 
+           
+       * **Dependencies**
+           * 
+       ```
 
 * <a name="preparing_clone">**Preparing your git clone**</a>
 
