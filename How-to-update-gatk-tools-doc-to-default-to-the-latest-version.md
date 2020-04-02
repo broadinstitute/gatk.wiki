@@ -1,3 +1,12 @@
+# NEW ZD tools docs update
+
+`git pull`
+`git checkout 4.0.12.0`
+`./gradlew gatkDoc`
+python3 cleanup_gatk_html.py -V 'The Gatk Version Number' -P 'The path to Workspace/gatk/build/docs/gatkdoc/'
+
+
+***
 # Steps to run on gsaweb server
 
 Login to gsaweb server. If you do not have access this server you can have BITS provide it to you. 
