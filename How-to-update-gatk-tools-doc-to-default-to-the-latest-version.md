@@ -1,10 +1,14 @@
 # NEW ZD tools docs update
 
+`cd ~/Workspace/gatk/`
+
 `git pull`
 
 `git checkout 4.0.12.0`
 
 `./gradlew gatkDoc`
+
+`cd ~`
 
 python3 cleanup_gatk_html.py -V 'The Gatk Version Number' -P 'The path to Workspace/gatk/build/docs/gatkdoc/'
 
