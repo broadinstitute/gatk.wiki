@@ -4,13 +4,13 @@
 
 `git pull`
 
-`git checkout 4.0.12.0`
+`git checkout _versionnumber_`
 
 `./gradlew gatkDoc`
 
 `cd ~`
 
-python3 cleanup_gatk_html.py -V 'The Gatk Version Number' -P 'The path to Workspace/gatk/build/docs/gatkdoc/'
+`python3 cleanup_gatk_html.py -V 'The Gatk Version Number' -P 'The path to Workspace/gatk/build/docs/gatkdoc/'`
 
 
 ***
