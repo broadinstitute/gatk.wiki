@@ -29,3 +29,6 @@ The WDL generator contains code to translate any known Java argument type into a
 `"Don't know how to convert Java type %s in %s to a corresponding WDL type. The WDL generator type converter code must be updated to support this Java type."`
 
 This is most likely to be encountered as a travis PR failure, since most developers will not be running the WDL generator locally before submitting. For that reason, it is a good idea to run the `gatkWDLGenValidation` task before submitting whenever adding or modifying or adding a new tool with `@RuntimeProperties` or `@WorkflowResource` annotations.
+
+## Notes:
+WDL autogen does not handle arguments that use tags (VQSR for one).
