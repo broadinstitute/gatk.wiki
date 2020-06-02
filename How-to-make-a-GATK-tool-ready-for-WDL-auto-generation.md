@@ -7,7 +7,7 @@ The `gatkWDLGen` and `gatkWDLGenValidation` gradle tasks generate WDL and input 
 * All tool input and output `@Arguments` that are files should be annotated with an `@WorkflowResource` annotation. This has attributes that specify if the file is an input or output resource which is important for ensuring correct file localization handling.
 * The values of all `@RuntimeProperties` attributes must be WDL-compatible (see the `@RuntimeProperties` javadoc).
 
-## Companion Resources
+## Companion Resources:
 
 For tool arguments that have companion files such as a bam index, reference dictionary, or reference index, that do not appear as an explicit tool argument, the `@WorkflowResource` annotation allows for the specification of “companion resources”. Companion resources are files that are not (usually) explicitly passed to the tool as tool arguments, but which must be present at runtime for the workflow to succeed. Specifying companion resources results in the generated workflow and task, and inputs JSON file, having placeholder arguments for these companions. For example:
 
@@ -22,7 +22,7 @@ The WDL that results from this argument will have an associated companion index 
     File? referenceDictionary
     File? referenceIndex
 
-## WDL AutoGen Failures
+## WDL AutoGen Failures:
 
 The WDL generator contains code to translate any known Java argument type into a WDL compatible type (i.e, `List<FeatureInput<VariantContext>>` must be translated into `Array[File]` in WDL). If a new tool is added, or an argument is added to an existing tool that is not handled by WDL autogen, the following error can occur, and means that the WDL generator must be updated with code to handle the transformation of the new Java argument type:
 
