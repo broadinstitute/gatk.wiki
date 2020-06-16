@@ -1,11 +1,13 @@
 # **DRAFT - WIP**
 
-The `gatkWDLGen` and `gatkWDLGenValidation` gradle tasks generate WDL and input JSON files for any tool that is annotated with both `@RuntimeProperties` and `@CommandLineProgramProperties`. For each such tool, two variants of WDL and input JSON are generated. A default WDL and input JSON, named _toolname_.wdl and _toolnameInput.json_, contain parameters for required args only. A second pair of files named _toolnameAllArgs_.wdl and _toolnameAllAgsInput.json_ contain parameters for all tool args.
+The `gatkWDLGen` and `gatkWDLGenValidation` gradle tasks generate WDL and input JSON files for any tool that is annotated with both `@RuntimeProperties` and `@CommandLineProgramProperties`. For each such tool, two variants of WDL and input JSON are generated:
+* A default WDL and input JSON, named _toolname_.wdl and _toolnameInput.json_, with parameters for required args only.
+* A second pair of files named _toolnameAllArgs_.wdl and _toolnameAllAgsInput.json_ with parameters for all tool args.
 
 To prepare a tool for WDL autogen, the following guidelines should be followed:
 
 ## Tool Arguments:
-* All tool input and output `@Arguments` that are files should have the type `GATKPath`, or some class derived from `GATKPath` (i.e., `FeatureInput`). Arguments should *not* be `String` or `java.nio.File`. This is good practice anyway since in addition to conferring support for WDL autogen, arguments that use `GATKPath` support non-local file systems, such as GCS, Hadoop, etc.).
+* All tool input and output `@Arguments` that are files should have the type `GATKPath`, or some class derived from `GATKPath` (i.e., `FeatureInput`). File arguments should *not* be type `String` or `java.nio.File` (although `java.nio.File` will work). This is good practice anyway since in addition to conferring support for WDL autogen, arguments that use `GATKPath` support non-local file systems, such as GCS, Hadoop, etc.).
 * All tool input and output `@Arguments` that are files should be annotated with an `@WorkflowResource` annotation. This has attributes that specify if the file is an input or output resource, which is important for ensuring correct file localization handling.
 * The values of all `@RuntimeProperties` attributes must be WDL-compatible (see the `@RuntimeProperties` javadoc).
 
