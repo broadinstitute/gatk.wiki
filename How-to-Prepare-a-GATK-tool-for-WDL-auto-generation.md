@@ -1,6 +1,6 @@
 # **DRAFT - WIP**
 
-The `gatkWDLGen` and `gatkWDLGenValidation` gradle tasks generate WDL and input JSON files for any tool that is annotated with both `@RuntimeProperties` and `@CommandLineProgramProperties`. For each tool two variants of WDL and input JSON are generated. A default WDL and input JSON, named _toolname_.wdl and _toolnameInput.json_, contain parameters for required args only. A second pair of files named _toolnameAllArgs_.wdl and _toolnameAllAgsInput.json_ contain parameters for all tool args.
+The `gatkWDLGen` and `gatkWDLGenValidation` gradle tasks generate WDL and input JSON files for any tool that is annotated with both `@RuntimeProperties` and `@CommandLineProgramProperties`. For each such tool, two variants of WDL and input JSON are generated. A default WDL and input JSON, named _toolname_.wdl and _toolnameInput.json_, contain parameters for required args only. A second pair of files named _toolnameAllArgs_.wdl and _toolnameAllAgsInput.json_ contain parameters for all tool args.
 
 To prepare a tool for WDL autogen, the following guidelines should be followed:
 
