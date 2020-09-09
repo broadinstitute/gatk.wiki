@@ -12,7 +12,7 @@ Add a `@WorkflowProperties` annotation to the tool class (it must also have an `
 
 ## Annotate the Tool Arguments
 * All tool input and output `@Arguments` that are files should have the type `GATKPath`, or some class derived from `GATKPath` (i.e., `FeatureInput`). File arguments should *not* have type `String` (`java.nio.File` will work, but `GATKPath` is preferable since arguments that use `GATKPath` support non-local file systems, such as GCS, Hadoop, etc.).
-* All tool input and output `@Arguments` that are files should be annotated with a `@WorkflowInput` or `WorkflowOutput` annotation.`@WorkflowInput` arguments may also specify `localizationOptional = true`, if the tool can handle non-local (cloud) inputs. Generally, this requires the arg to have `GATKPath` type.
+* All tool input and output `@Arguments` that are either a file or directory (or collections of files or directories), should be annotated with a `@WorkflowInput` or `WorkflowOutput` annotation.`@WorkflowInput` arguments may also specify `localizationOptional = true`, if the tool can handle non-local (cloud) inputs. Generally, this requires the arg to have `GATKPath` type.
 
 ## Add Companion Resources
 
