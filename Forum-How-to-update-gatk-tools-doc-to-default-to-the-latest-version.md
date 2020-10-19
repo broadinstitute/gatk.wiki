@@ -10,7 +10,7 @@
 
 `cd ~/Forum/`
 
-`python3 cleanup_gatk_html.py -V 'The Gatk Version Number' -P 'The path to Workspace/gatk/build/docs/gatkdoc/'`
+`python3 cleanup_gatk_html.py -V 'The Gatk Version Number' -P ~/Workspace/gatk/build/docs/gatkdoc/`
 
 
 ***
