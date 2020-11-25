@@ -233,3 +233,5 @@ After you've performed the one-time setup steps above, here's what you need to d
         bash scripts/publish_gatk_tool_wdls.sh GATK_VERSION
         ```
         where GATK_VERSION is the tag for the GATK release you just published
+
+    * After publishing the GATK WDLs, you'll need to go into the [my workflows page on Dockstore](https://dockstore.org/my-workflows) and manually publish any unpublished WDLs from the `gatk-tool-wdls` repository. This step might become possible to automate if https://github.com/dockstore/dockstore/issues/3876 is ever implemented.
