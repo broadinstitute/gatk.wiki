@@ -10,6 +10,7 @@
     * [Releasing to github](#releasing_github)
     * [Releasing to dockerhub](#releasing_dockerhub)
     * [Releasing to maven central](#releasing_maven)
+    * [Post-release tasks](#post_release)
 
 ## <a name="onetimesetup">One-time setup tasks</a>
 
@@ -224,3 +225,11 @@ After you've performed the one-time setup steps above, here's what you need to d
 
     * Wait ~30-180 minutes for the maven central release to happen. Once it happens, it will show up on [http://maven.org](http://maven.org).  Due to caching on maven's website it's often available by directly navigating to the coordinates sooner than it shows up in search.
 
+* <a name="post_release">**Post-Release Tasks**</a>
+
+    * Publish the GATK WDLs to the [gatk-tool-wdls](https://github.com/broadinstitute/gatk-tool-wdls) repository by running the following command from the root of your GATK clone:
+
+        ```
+        bash scripts/publish_gatk_tool_wdls.sh GATK_VERSION
+        ```
+        where GATK_VERSION is the tag for the GATK release you just published
