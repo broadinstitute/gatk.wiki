@@ -3,6 +3,7 @@
     * [Set up your signing keys](#setup_signingkeys)
     * [Set up your credentials in gradle](#setup_gradlecredentials)
     * [Set up docker and your dockerhub account](#setup_docker)
+    * [Set up your gcloud credentials](#setup_gcloud)
 * [Releasing GATK4](#releasing)
     * [Before releasing](#before_releasing)
     * [Writing release notes](#release_notes)
@@ -77,6 +78,12 @@ In order to be able to release GATK4, you first need to perform the following on
     * Make sure that you have push access to the`https://hub.docker.com/r/broadinstitute/gatk/` repository on dockerhub, as well as the `us.gcr.io/broad-gatk/gatk` [repository on GCR](https://console.cloud.google.com/gcr/images/broad-gatk/US/gatk). Ask to join the `gatk-release` google group, which is used to manage these permissions (you may need to verify that you have been granted access).
 
     * Enable "Experimental Features" in your Docker settings (Docker -> Preferences -> Daemon).
+
+* <a name="setup_gcloud">**Set up your gcloud credentials**</a>
+
+    * Follow the instructions in the [GATK README](https://github.com/broadinstitute/gatk#gcs) to install the Google Cloud SDK and authenticate with gcloud.
+
+    * Run `gcloud auth configure-docker` to allow docker to push to Google Cloud repositories.
 
 ## <a name="releasing">Releasing GATK4</a>
 
