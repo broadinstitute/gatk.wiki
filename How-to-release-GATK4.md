@@ -121,7 +121,13 @@ After you've performed the one-time setup steps above, here's what you need to d
         git log --pretty=oneline --no-merges $(git describe --abbrev=0)..HEAD | awk '{ $1=""; print "* " $0; }'
         ```
 
-        You'll have to tweak the output of this command to produce the final release notes, as not all commit messages will be sufficiently descriptive, and you'll need to add links to the appropriate github issues.
+        This version of the command also groups the commits by author:
+
+        ```
+        git log --no-merges '--pretty=format:%an %h %s' $(git describe --abbrev=0)..HEAD | sort | awk '{ print "* " $0; }'
+        ```
+
+        You'll have to tweak the output of these commands to produce the final release notes, as not all commit messages will be sufficiently descriptive, and you'll need to add links to the appropriate github issues.
 
        This template may be helpful in formatting the notes.
 
@@ -129,13 +135,17 @@ After you've performed the one-time setup steps above, here's what you need to d
        ```
        **Download release:** [gatk-VERSION.zip](https://github.com/broadinstitute/gatk/releases/download/VERSION/gatk-VERSION.zip)
        **Docker image:** [https://hub.docker.com/r/broadinstitute/gatk/](https://hub.docker.com/r/broadinstitute/gatk/)
+       
        **Highlights of the VERSION release:**
        --------------------------------------
        * 
+
        **Full list of changes:**
        -------------------------
+
        * **New Tools**
            * 
+
        * **HaplotypeCaller**
            * 
            
@@ -144,18 +154,28 @@ After you've performed the one-time setup steps above, here's what you need to d
            
        * **Joint Calling**
            * 
+
+       * **GenomicsDB**
+           * 
            
        * **Funcotator**
            * 
            
        * **Mitochondrial pipeline** 
            * 
+
        * **CNV Calling**
            * 
            
        * **SV Calling**
            *
-           
+       
+       * **Notable Enhancements**
+           *
+
+       * **Bug Fixes**
+           *
+    
        * **Miscellaneous Changes**
            * 
            
