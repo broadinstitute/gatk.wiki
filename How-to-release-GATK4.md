@@ -240,7 +240,7 @@ After you've performed the one-time setup steps above, here's what you need to d
 
     * Check GATK4's dependencies in `build.gradle`. If there are any dependencies on a **SNAPSHOT** of a library, you can't release to maven central, and should skip the remainder of this section.
 
-    * Run `./gradlew clean uploadArchives -Drelease=true`. This builds the release and uploads it to sonatype's staging area.
+    * Run `./gradlew clean publish -Drelease=true`. This builds the release and uploads it to sonatype's staging area.
 
     * Go to [https://oss.sonatype.org/#stagingRepositories](https://oss.sonatype.org/#stagingRepositories), logging in if necessary. If you don't see anything, click "refresh".
 
