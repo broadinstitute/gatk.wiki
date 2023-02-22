@@ -1,0 +1,39 @@
+## Java 17
+
+GATK now requires Java 17 to both build and run, so you’ll need to install a version 17 JDK. I’d recommend using “homebrew” to install JDKs on Macs, and [jenv](https://www.jenv.be/) to manage Java versions on the command line. jenv is especially handy if you need to switch between projects that use different versions of Java.
+
+GATK is tested with the [Adoptium](https://adoptium.net/) JDK known as [temurin](https://projects.eclipse.org/projects/adoptium.temurin). To install temurin with brew, do:
+
+`brew tap homebrew/cask-versions`
+
+`brew install --cask temurin17`
+
+## IntelliJ:
+
+There are several settings in IntelliJ where you may need to make changes.
+
+### 1) Project structure:
+
+Go to File/Project Structure. Make sure the "SDKs" section includes your version 17 JDK:
+
+<img width="1016" alt="Screen Shot 2023-02-14 at 2 21 59 PM" src="https://user-images.githubusercontent.com/10062863/218836702-e627c950-97ef-4442-b9af-9ec9b4e7e961.png">
+
+Then choose “Project” under “Project Settings”. You’ll need to update both “SDK”  (point to your local Java 17 JDK), and “Language Level” (choose "17 - Sealed types, always strict floating point semantics"):
+
+<img width="815" alt="Screen Shot 2023-02-22 at 12 10 49 PM" src="https://user-images.githubusercontent.com/10062863/220704110-f292fd5a-8692-401e-a096-9ddfcad8f0a9.png">
+
+### 2) Java plugin:
+
+Go to Preferences/Build, Execution, Deployment/Compiler/Java Compiler:
+
+<img width="961" alt="Screen Shot 2023-02-14 at 2 14 13 PM" src="https://user-images.githubusercontent.com/10062863/218834860-6e6826cf-159c-422e-9fa3-f875232bdf52.png">
+
+Set the "project bytecode version" to 17.
+
+### 3) Gradle plugin:
+
+Go to Preferences/Build, Execution, Deployment/Build Tools/Gradle. Update the “Gradle JVM” to use a Java 17 JVM. If you don’t do this, you may get errors when refreshing build.gradle.
+
+<img width="1000" alt="Screen Shot 2023-02-14 at 2 15 51 PM" src="https://user-images.githubusercontent.com/10062863/218835212-3e1f6163-a609-4da1-b4aa-5dc12cbbc105.png">
+
+Make sure to refresh gradle in the gradle tab after making these changes.
