@@ -20,7 +20,7 @@ Go to File/Project Structure. Make sure the "SDKs" section includes your version
 
 Then choose “Project” under “Project Settings”. You’ll need to update both “SDK”  (point to your local Java 17 JDK), and “Language Level” (choose "17 - Sealed types, always strict floating point semantics"):
 
-<img width="815" alt="Screen Shot 2023-02-22 at 12 10 49 PM" src="https://user-images.githubusercontent.com/10062863/220704110-f292fd5a-8692-401e-a096-9ddfcad8f0a9.png">
+<img width="797" alt="Screen Shot 2023-02-28 at 9 13 55 AM" src="https://user-images.githubusercontent.com/10062863/221879720-6b6dc31a-1a28-40d5-95e2-3f93f4a22d52.png">
 
 ### 2) Java plugin:
 
