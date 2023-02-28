@@ -2,7 +2,7 @@
 
 GATK now requires Java 17 to both build and run, so you’ll need to install a version 17 JDK. I’d recommend using `homebrew` to install JDKs on Macs, and [jenv](https://www.jenv.be/) to manage Java versions on the command line. `jenv` is especially handy if you need to switch between projects that use different versions of Java.
 
-GATK is tested with the [Adoptium](https://adoptium.net/) JDK known as [temurin](https://projects.eclipse.org/projects/adoptium.temurin). To install temurin with brew, do:
+GATK is tested with the [Adoptium](https://adoptium.net/) JDK known as [temurin](https://projects.eclipse.org/projects/adoptium.temurin). To install temurin with `homebrew`, do:
 
 `brew tap homebrew/cask-versions`
 
