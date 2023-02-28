@@ -40,6 +40,6 @@ Make sure to refresh gradle in the gradle tab after making these changes.
 
 ## New Java Features
 
-Here are a couple of new survey articles on the new features available since Java 8 (written by Phil Shapiro):
+Here are a couple of articles surveying the new features available since Java 8 (written by Phil Shapiro):
 * [JDK 11 Features](https://docs.google.com/document/d/16Ekqb1N13WmgFohgfWPEvI9QAwi5LkwPsTXbIJqJh2A/edit)
 * [JDK 17 Features](https://docs.google.com/document/d/1qn74BosOoxraIJfmErO5qP07O-iWhVq_thuur1Lzixc/edit)
