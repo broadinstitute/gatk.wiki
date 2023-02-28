@@ -37,3 +37,8 @@ Go to Preferences/Build, Execution, Deployment/Build Tools/Gradle. Update the â€
 <img width="1000" alt="Screen Shot 2023-02-14 at 2 15 51 PM" src="https://user-images.githubusercontent.com/10062863/218835212-3e1f6163-a609-4da1-b4aa-5dc12cbbc105.png">
 
 Make sure to refresh gradle in the gradle tab after making these changes.
+
+## New Java Features
+
+[JDK 11 Features](https://docs.google.com/document/d/16Ekqb1N13WmgFohgfWPEvI9QAwi5LkwPsTXbIJqJh2A/edit)
+[JDK 17 Features](https://docs.google.com/document/d/1qn74BosOoxraIJfmErO5qP07O-iWhVq_thuur1Lzixc/edit)
