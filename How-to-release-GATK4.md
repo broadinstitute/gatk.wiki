@@ -46,7 +46,7 @@ In order to be able to release GATK4, you first need to perform the following on
 
     * Take note of the path to your **secret** keyring file (eg., `/Users/YOUR_USERNAME/.gnupg/secring.gpg`) and the **public** key id (`4C1B2A36` in this case).
 
-    * Publish your public key by running `gpg --keyserver keyserver.ubuntu.com --send-keys YOUR_PUBLIC_KEY_ID`, replacing `YOUR_PUBLIC_KEY_ID` with the key ID for your public key noted above (`4C1B2A36` in the example).
+    * Publish your public key by running `gpg1 --keyserver keyserver.ubuntu.com --send-keys YOUR_PUBLIC_KEY_ID`, replacing `YOUR_PUBLIC_KEY_ID` with the key ID for your public key noted above (`4C1B2A36` in the example).
         * If this fails with "Server indicated a failure" or "Network is unreachable", try using the IP address of the keyserver instead.
         * If this still fails, try `keys.openpgp.org` as the keyserver.
 
