@@ -25,30 +25,30 @@ In order to be able to release GATK4, you first need to perform the following on
 
     * If you don't have `Deploy and UI Upload` permissions for `org.broadinstitute`, you need to request them. Ask someone who already has deployment permission to open a ticket on your behalf at [https://issues.sonatype.org](https://issues.sonatype.org) requesting permissions for you, and comment on the ticket yourself from your sonatype account once it's opened.
 
-* <a name="setup_signingkeys">**Set up your signing keys**</a>
+* <a name="setup_signingkeys">**Set up your signing keys for publishing to sonatype**</a>
 
-    * Follow the instructions at [https://central.sonatype.org/publish/requirements/gpg/](https://central.sonatype.org/publish/requirements/gpg/) to set up your signing keys for publishing to sonatype:
+    * (These instructions are adapted from [https://central.sonatype.org/publish/requirements/gpg/](https://central.sonatype.org/publish/requirements/gpg/))
 
-    * Install GPG 2.x via homebrew or your system's package manager.
+    * Install GPG 1.x (gpg1) via homebrew or your system's package manager. GPG 2.x does not work with our build system.
 
-    * Run `gpg --gen-key` to generate a new keypair (*NOTE: on some systems, the `gpg` command will be `gpg2`*). Be sure to specify a passphrase for the keypair.
+    * Run `gpg1 --gen-key` to generate a new keypair. Select the default values when asked for the kind and the size of the keys, and be sure to specify a passphrase for the keypair.
 
-    * Run `gpg --list-keys` and `gpg --list-secret-keys`. The output should look something like this:
+    * Run `gpg1 --list-keys` and `gpg1 --list-secret-keys`. The output should look something like this:
         
         ```
-        $ gpg --list-keys
-        /home/mylocaluser/.gnupg/pubring.gpg
+        $ gpg1 --list-keys
+        /Users/YOUR_USERNAME/.gnupg/pubring.gpg
         ---------------------------------
-        pub   rsa3072 2021-06-23 [SC] [expires: 2023-06-23]
-              CA925CD6C9E8D064FF05B4728190C4130ABA0F98
-        uid           [ultimate] Central Repo Test <central@example.com>
-        sub   rsa3072 2021-06-23 [E] [expires: 2023-06-23]
+        pub   4096R/4C1B2A36 2016-05-17
+        uid                  YOUR NAME <YOUR@EMAIL>
+        sub   4096R/26A37141 2016-05-17
         ```
 
-    * Take note of the path to your **secret** keyring file (eg., `/Users/YOUR_USERNAME/.gnupg/secring.gpg`) and the **public** key id (`CA925CD6C9E8D064FF05B4728190C4130ABA0F98` in this case).
+    * Take note of the path to your **secret** keyring file (eg., `/Users/YOUR_USERNAME/.gnupg/secring.gpg`) and the **public** key id (`4C1B2A36` in this case).
 
-    * Publish your public key by running `gpg --keyserver keyserver.ubuntu.com --send-keys YOUR_PUBLIC_KEY_ID`, replacing `YOUR_PUBLIC_KEY_ID` with the key ID for your public key noted above (`CA925CD6C9E8D064FF05B4728190C4130ABA0F98` in the example).
+    * Publish your public key by running `gpg --keyserver keyserver.ubuntu.com --send-keys YOUR_PUBLIC_KEY_ID`, replacing `YOUR_PUBLIC_KEY_ID` with the key ID for your public key noted above (`4C1B2A36` in the example).
         * If this fails with "Server indicated a failure" or "Network is unreachable", try using the IP address of the keyserver instead.
+        * If this still fails, try `keys.openpgp.org` as the keyserver.
 
 * <a name="setup_gradlecredentials">**Set up your credentials in gradle**</a>
 
