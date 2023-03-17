@@ -268,17 +268,9 @@ After you've performed the one-time setup steps above, here's what you need to d
     * Once you've verified that the cloud image runs and looks ok, push it to the official release repositories by running:
 
         ```
-        docker tag ${CLOUD_IMAGE_NAME} broadinstitute/gatk:${TAG}
-        docker tag broadinstitute/gatk:${TAG} broadinstitute/gatk:latest
-        docker tag ${CLOUD_IMAGE_NAME} us.gcr.io/broad-gatk/gatk:${TAG}
-        docker tag us.gcr.io/broad-gatk/gatk:${TAG} us.gcr.io/broad-gatk/gatk:latest
-
-        docker push broadinstitute/gatk:${TAG}
-        docker push broadinstitute/gatk:latest
-        docker push us.gcr.io/broad-gatk/gatk:${TAG}
-        docker push us.gcr.io/broad-gatk/gatk:latest
+        bash scripts/release_prebuilt_docker_image.sh "${CLOUD_IMAGE_NAME}" "${GITHUB_TAG}"
         ```
-      Where `${TAG}` is the version number of the new release, and `${CLOUD_IMAGE_NAME}` is the cloud-built image pulled above.
+      Where `${CLOUD_IMAGE_NAME}` is the cloud-built image pulled above, and `${GITHUB_TAG}` is the tag for your new release. You may need to run `docker login` to authenticate before running this script. 
 
 * <a name="releasing_maven">**Releasing to maven central**</a>
 
