@@ -92,7 +92,7 @@ In order to be able to release GATK4, you first need to perform the following on
         gcloud config set project broad-dsde-methods
         ```
 
-    * Run `gcloud auth configure-docker` to allow docker to push to Google Cloud repositories (*possibly obsolete as of 2023*)
+    * Run `gcloud auth configure-docker` to allow docker to push to Google Cloud repositories
 
 ## <a name="releasing">Releasing GATK4</a>
 
