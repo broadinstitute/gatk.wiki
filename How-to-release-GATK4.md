@@ -222,6 +222,8 @@ After you've performed the one-time setup steps above, here's what you need to d
 
 * <a name="releasing_dockerhub">**Releasing to dockerhub**</a>
 
+  * **Option 1: build the docker image locally:**
+
     * Ensure that the docker daemon is running, and that you still have the latest master checked out, as instructed above. You'll also need to have done the steps for the [github release](#releasing_github) already.
 
     * If you've done a docker release in the past, be sure to delete any old docker staging directories(s) left over in your GATK4 clone. You'll have to use `sudo` to do the deletion.
@@ -237,6 +239,39 @@ After you've performed the one-time setup steps above, here's what you need to d
     * After the script completes (may take 15-20 minutes depending on your upload speed), go to [https://hub.docker.com/r/broadinstitute/gatk/tags/](https://hub.docker.com/r/broadinstitute/gatk/tags/) and confirm that the new image is there.
 
     * Add a link to the new image in the release notes you wrote on github.
+
+  * **Option 2: build the docker image in the cloud using Google Cloud Build:**
+
+    * From the root of your GATK clone, run:
+        ```
+        bash build_docker_remote.sh -e ${GITHUB_TAG} -r -d ${STAGING_DIR}
+        ```
+      Replace `${GITHUB_TAG}` with the tag for your new release that you created above (eg., `4.0.0.0`), and `${STAGING_DIR}` with the name of the directory that should be used to build the image. **This directory should either not exist or be empty!**
+
+    * The script will push the new image to `us.gcr.io/broad-dsde-methods/broad-gatk-snapshots` with an auto-generated name by default, though this can be changed by running with the `-t` option
+
+    * Once the image is built you should pull it and test it out locally before releasing it:
+
+        ```
+        docker pull ${CLOUD_IMAGE_NAME}
+        docker run -it ${CLOUD_IMAGE_NAME}
+        ```
+      Replacing `${CLOUD_IMAGE_NAME}` with the actual image location output by `build_docker_remote.sh`
+
+    * Once you've verified that the cloud image runs and looks ok, push it to the official release repositories by running:
+
+        ```
+        docker tag ${CLOUD_IMAGE_NAME} broadinstitute/gatk:${TAG}
+        docker tag broadinstitute/gatk:${TAG} broadinstitute/gatk:latest
+        docker tag ${CLOUD_IMAGE_NAME} us.gcr.io/broad-gatk/gatk:${TAG}
+        docker tag us.gcr.io/broad-gatk/gatk:${TAG} us.gcr.io/broad-gatk/gatk:latest
+
+        docker push broadinstitute/gatk:${TAG}
+        docker push broadinstitute/gatk:latest
+        docker push us.gcr.io/broad-gatk/gatk:${TAG}
+        docker push us.gcr.io/broad-gatk/gatk:latest
+        ```
+      Where ${TAG} is the version number of the new release, and ${CLOUD_IMAGE_NAME} is the cloud-built image pulled above.
 
 * <a name="releasing_maven">**Releasing to maven central**</a>
 
