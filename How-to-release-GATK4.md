@@ -271,7 +271,7 @@ After you've performed the one-time setup steps above, here's what you need to d
         docker push us.gcr.io/broad-gatk/gatk:${TAG}
         docker push us.gcr.io/broad-gatk/gatk:latest
         ```
-      Where ${TAG} is the version number of the new release, and ${CLOUD_IMAGE_NAME} is the cloud-built image pulled above.
+      Where `${TAG}` is the version number of the new release, and `${CLOUD_IMAGE_NAME}` is the cloud-built image pulled above.
 
 * <a name="releasing_maven">**Releasing to maven central**</a>
 
