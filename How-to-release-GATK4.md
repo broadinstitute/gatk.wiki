@@ -87,7 +87,12 @@ In order to be able to release GATK4, you first need to perform the following on
 
     * Follow the instructions in the [GATK README](https://github.com/broadinstitute/gatk#gcs) to install the Google Cloud SDK and authenticate with gcloud.
 
-    * Run `gcloud auth configure-docker` to allow docker to push to Google Cloud repositories.
+    * Make sure your gcloud project is set to `broad-dsde-methods` by running the command:
+        ```
+        gcloud config set project broad-dsde-methods
+        ```
+
+    * Run `gcloud auth configure-docker` to allow docker to push to Google Cloud repositories (*possibly obsolete as of 2023*)
 
 ## <a name="releasing">Releasing GATK4</a>
 
@@ -241,6 +246,8 @@ After you've performed the one-time setup steps above, here's what you need to d
     * Add a link to the new image in the release notes you wrote on github.
 
   * **Option 2: build the docker image in the cloud using Google Cloud Build:**
+
+    * Confirm that you've set your gcloud project to `broad-dsde-methods` via the command `gcloud config set project broad-dsde-methods`
 
     * From the root of your GATK clone, run:
         ```
