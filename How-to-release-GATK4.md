@@ -227,7 +227,34 @@ After you've performed the one-time setup steps above, here's what you need to d
 
 * <a name="releasing_dockerhub">**Releasing to dockerhub**</a>
 
-  * **Option 1: build the docker image locally:**
+  * **Option 1 (do this if possible): build the docker image in the cloud using Google Cloud Build:**
+
+    * Confirm that you've set your gcloud project to `broad-dsde-methods` via the command `gcloud config set project broad-dsde-methods`
+
+    * From the root of your GATK clone, run:
+        ```
+        bash build_docker_remote.sh -e ${GITHUB_TAG} -r -d ${STAGING_DIR}
+        ```
+      Replace `${GITHUB_TAG}` with the tag for your new release that you created above (eg., `4.0.0.0`), and `${STAGING_DIR}` with the name of the directory that should be used to stage the image. **This directory should either not exist or be empty!**
+
+    * The script will push the new image to `us.gcr.io/broad-dsde-methods/broad-gatk-snapshots/gatk-remote-builds:${YOUR_USERNAME}-${GITHUB_TAG}-${GIT_HASH_FOR_TAG}` by default, though this can be changed by running with the `-t` option
+
+    * Once the image is built you should pull it and test it out locally before releasing it:
+
+        ```
+        docker pull ${CLOUD_IMAGE_NAME}
+        docker run -it ${CLOUD_IMAGE_NAME}
+        ```
+      Replacing `${CLOUD_IMAGE_NAME}` with the actual image location output by `build_docker_remote.sh`
+
+    * Once you've verified that the cloud image runs and looks ok, push it to the official release repositories by running:
+
+        ```
+        bash scripts/docker/release_prebuilt_docker_image.sh "${CLOUD_IMAGE_NAME}" "${GITHUB_TAG}"
+        ```
+      Where `${CLOUD_IMAGE_NAME}` is the cloud-built image pulled above, and `${GITHUB_TAG}` is the tag for your new release (eg., `4.0.0.0`). You may need to run `docker login` to authenticate before running this script. 
+
+  * **Option 2 (backup option for when the cloud build doesn't work): build the docker image locally:**
 
     * Ensure that the docker daemon is running, and that you still have the latest master checked out, as instructed above. You'll also need to have done the steps for the [github release](#releasing_github) already.
 
@@ -244,33 +271,6 @@ After you've performed the one-time setup steps above, here's what you need to d
     * After the script completes (may take 15-20 minutes depending on your upload speed), go to [https://hub.docker.com/r/broadinstitute/gatk/tags/](https://hub.docker.com/r/broadinstitute/gatk/tags/) and confirm that the new image is there.
 
     * Add a link to the new image in the release notes you wrote on github.
-
-  * **Option 2: build the docker image in the cloud using Google Cloud Build:**
-
-    * Confirm that you've set your gcloud project to `broad-dsde-methods` via the command `gcloud config set project broad-dsde-methods`
-
-    * From the root of your GATK clone, run:
-        ```
-        bash build_docker_remote.sh -e ${GITHUB_TAG} -r -d ${STAGING_DIR}
-        ```
-      Replace `${GITHUB_TAG}` with the tag for your new release that you created above (eg., `4.0.0.0`), and `${STAGING_DIR}` with the name of the directory that should be used to build the image. **This directory should either not exist or be empty!**
-
-    * The script will push the new image to `us.gcr.io/broad-dsde-methods/broad-gatk-snapshots` with an auto-generated name by default, though this can be changed by running with the `-t` option
-
-    * Once the image is built you should pull it and test it out locally before releasing it:
-
-        ```
-        docker pull ${CLOUD_IMAGE_NAME}
-        docker run -it ${CLOUD_IMAGE_NAME}
-        ```
-      Replacing `${CLOUD_IMAGE_NAME}` with the actual image location output by `build_docker_remote.sh`
-
-    * Once you've verified that the cloud image runs and looks ok, push it to the official release repositories by running:
-
-        ```
-        bash scripts/release_prebuilt_docker_image.sh "${CLOUD_IMAGE_NAME}" "${GITHUB_TAG}"
-        ```
-      Where `${CLOUD_IMAGE_NAME}` is the cloud-built image pulled above, and `${GITHUB_TAG}` is the tag for your new release. You may need to run `docker login` to authenticate before running this script. 
 
 * <a name="releasing_maven">**Releasing to maven central**</a>
 
