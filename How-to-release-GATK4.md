@@ -309,7 +309,7 @@ After you've performed the one-time setup steps above, here's what you need to d
                 export GATKTOKEN=<Value from GATK secrets document>
             ```
         * With the newly-released version of GATK checked out, build the GATKDocs: `./gradlew clean gatkDoc -Drelease=true`
-        * Reformat the GATKDocs and publish them to the website using the `GATK_Forum_Update_script_v1.py` update script linked from the GATK secrets document: `python3 GATK_Forum_Update_script_v1.py -V VERSION_OF_NEW_RELEASE -P build/docs/gatkdoc`
+        * Reformat the GATKDocs and publish them to the website using the `GATK_Forum_Update_script_v1.py` script hosted in the private [GATKWebsiteScripts](https://github.com/broadinstitute/GATKWebsiteScripts) github repo: `python3 GATK_Forum_Update_script_v1.py -V VERSION_OF_NEW_RELEASE -P build/docs/gatkdoc`
         * Log in to Zendesk on the GATK website, and mark the new docs as "current" via the following procedure: 
             * Select "guide" from the dropdown in upper right
             * Click "guide admin" in upper right
