@@ -301,5 +301,19 @@ After you've performed the one-time setup steps above, here's what you need to d
 
     * After publishing the GATK WDLs, you'll need to go into the [my workflows page on Dockstore](https://dockstore.org/my-workflows) and manually publish any unpublished WDLs from the `gatk-tool-wdls` repository. This step might become possible to automate if https://github.com/dockstore/dockstore/issues/3876 is ever implemented.
 
-    * Generate GATKDocs via `./gradlew gatkDoc`, then upload the GATKDocs to the GATK website
-        * TODO: add website upload instructions
+    * Publish the GATKDocs to the GATK website
+        * Ensure that you have the necessary Python dependencies: `pip3 install requests && pip3 install markdown2`
+        * Consult the private GATK secrets document for the correct values of the GATKEMAIL and GATKTOKEN environment variables, and set them in your environment:
+            ``` 
+                export GATKEMAIL=<Value from GATK secrets document>
+                export GATKTOKEN=<Value from GATK secrets document>
+            ```
+        * With the newly-released version of GATK checked out, build the GATKDocs: `./gradlew clean gatkDoc -Drelease=true`
+        * Reformat the GATKDocs and publish them to the website using the `GATK_Forum_Update_script_v1.py` update script linked from the GATK secrets document: `python3 GATK_Forum_Update_script_v1.py -V VERSION_OF_NEW_RELEASE -P build/docs/gatkdoc`
+        * Log in to Zendesk on the GATK website, and mark the new docs as "current" via the following procedure: 
+            * Select "guide" from the dropdown in upper right
+            * Click "guide admin" in upper right
+            * Then click "arrange content" on the left sidebar
+            * Select "tool index"
+            * Move the latest version to the top so that it appears first on the website tool version list
+            * Then click "Edit Section" to move the "Current" label from the old version to the new version by manually editing the section names.
