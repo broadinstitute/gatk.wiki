@@ -1,6 +1,7 @@
 * [One-time setup tasks](#onetimesetup)
     * [Set up your sonatype account](#setup_sonatype)
     * [Set up your signing keys](#setup_signingkeys)
+    * [Set up your sonatype user token](#setup_sonatype_token)
     * [Set up your credentials in gradle](#setup_gradlecredentials)
     * [Set up docker and your dockerhub account](#setup_docker)
     * [Set up your gcloud credentials](#setup_gcloud)
@@ -50,6 +51,10 @@ In order to be able to release GATK4, you first need to perform the following on
         * If this fails with "Server indicated a failure" or "Network is unreachable", try using the IP address of the keyserver instead.
         * If this still fails, try `keys.openpgp.org` as the keyserver.
 
+* <a name="setup_sonatype_token">**Set up your sonatype user token**</a>
+    * Create a sonatype user token by following the instructions in the [sonatype docs](https://central.sonatype.org/publish/generate-token/)
+    * Save the token username and password somewhere secure. It will go into your gradle properties file in the next step.
+
 * <a name="setup_gradlecredentials">**Set up your credentials in gradle**</a>
 
     * Open `~/.gradle/gradle.properties` in a text editor (creating it if necessary).
@@ -60,8 +65,8 @@ In order to be able to release GATK4, you first need to perform the following on
         signing.keyId=ID_FOR_YOUR_PUBLIC_KEY
         signing.password=PASSPHRASE_FOR_YOUR_KEYPAIR
         signing.secretKeyRingFile=PATH_TO_YOUR_SECRET_KEYRING_FILE
-        sonatypeUsername=YOUR_SONATYPE_USERNAME
-        sonatypePassword=YOUR_SONATYPE_PASSWORD
+        sonatypeUsername=YOUR_SONATYPE_TOKEN_USERNAME
+        sonatypePassword=YOUR_SONATYPE_TOKEN_PASSWORD
         ```
 
     * Save the file.
