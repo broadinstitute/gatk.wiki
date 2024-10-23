@@ -214,7 +214,7 @@ After you've performed the one-time setup steps above, here's what you need to d
 
     * Be sure that you still have the latest master branch commit checked out, as instructed above.
 
-    * Tag the release by running `git tag -a VERSION_NUMBER`, where `VERSION_NUMBER` is the version you've chosen for the new release (eg., `4.beta.3`). Your text editor will pop up and ask you to write a commit message for the new tag (this can just be the release number for now). After doing so, save and then exit. `git describe` should now print the new version.
+    * Tag the release by running `git tag -sa VERSION_NUMBER`, where `VERSION_NUMBER` is the version you've chosen for the new release (eg., `4.beta.3`). Your text editor will pop up and ask you to write a commit message for the new tag (this can just be the release number for now). After doing so, save and then exit. `git describe` should now print the new version.
 
     * Push the new tag to github by running `git push origin VERSION_NUMBER`, where `VERSION_NUMBER` is the tag you just created (for example, `git push origin 4.beta.3`).
 
