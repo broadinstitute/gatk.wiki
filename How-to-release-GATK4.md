@@ -321,7 +321,7 @@ After you've performed the one-time setup steps above, here's what you need to d
             ```        
                 python3 GATK_Forum_Update_script_v1.py -V VERSION_OF_NEW_RELEASE -P build/docs/gatkdoc
             ```
-        * Log in to Zendesk on the GATK website, and mark the new docs as "current" via the following procedure: 
+        * Log in to Zendesk on the [GATK website](https://gatk.broadinstitute.org/), and mark the new docs as "current" via the following procedure: 
             * Select "guide" from the dropdown in upper right
             * Click "guide admin" in upper right
             * Then click "arrange content" on the left sidebar
