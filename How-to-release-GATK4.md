@@ -162,7 +162,7 @@ Then: Releases → the new tag → **Edit/Draft release** → attach `build/gatk
   pip3 install requests markdown2
   export GATKEMAIL=<from GATK secrets doc>; export GATKTOKEN=<from GATK secrets doc>
   ./gradlew clean gatkDoc -Drelease=true
-  python3 GATK_Forum_Update_script_v1.py -V VERSION_OF_NEW_RELEASE -P build/docs/gatkdoc   # from GATKWebsiteScripts repo
+  python3 GATK_Forum_Update_script_v1.py -V VERSION_OF_NEW_RELEASE -P build/docs/gatkdoc   # from [GATKWebsiteScripts](https://github.com/broadinstitute/GATKWebsiteScripts) repo
   ```
   Then in Zendesk (guide admin → arrange content → tool index): move the new version to the top and move
   the "Current" label to it.
