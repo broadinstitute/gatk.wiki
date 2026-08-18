@@ -1,3 +1,200 @@
+# How to Release GATK4 (consolidated)
+
+This merges the GATK wiki's release steps with the details that are currently **missing or stale**
+in it — mostly around Maven Central publishing and GPG signing, which the GATK wiki still documents
+using the **retired** OSSRH system. Items marked **[ADDED]** or **[UPDATED — GATK wiki is stale]**
+are the gaps filled in from the Picard wiki and from a recent Picard release.
+
+## Updates from previous instructions
+> **Biggest gap up front:** OSSRH (`oss.sonatype.org`, `issues.sonatype.org`) was **retired in 2025**.
+> GATK's `build.gradle` still points its release publish at `https://oss.sonatype.org/service/local/staging/deploy/maven2/`
+> (around line 1137), so **`./gradlew publish -Drelease=true` will fail** against a dead endpoint.
+> Maven Central publishing now goes through the **Sonatype Central Portal**. Picard and htsjdk were
+> migrated to the `com.gradleup.nmcp` plugin; **GATK must be migrated the same way before it can publish
+> to Maven Central** (see "Prerequisite: migrate GATK publishing", below). The GitHub + Docker parts of
+> the release are unaffected and work as documented.
+
+---
+
+## One-time setup tasks
+
+### Sonatype Central Portal account
+- Create a Central Portal account at https://central.sonatype.com (you can sign in with GitHub).
+  *(The GATK wiki's `issues.sonatype.org` signup and `oss.sonatype.org/#stagingProfiles` permission
+  check are for the retired OSSRH and no longer apply.)*
+- Confirm the **`org.broadinstitute`** namespace is verified for your account/org:
+  https://central.sonatype.com/publishing/namespaces . If it isn't listed, ask an existing Broad
+  publisher to add you to the owning organization.
+- Generate a **User Token**: Account → **Generate User Token**. This username/password pair goes in
+  `~/.gradle/gradle.properties` (below) and replaces the old JIRA/OSSRH credentials.
+
+### Signing keys
+- A modern **GnuPG 2.x** is fine. **`gpg1` is not required** — despite the GATK wiki, and note that
+  **gpg1 cannot use ed25519 keys at all**. Signing should go through the `gpg` CLI (`useGpgCmd()` in
+  the build; see the migration section).
+- **ed25519 or RSA 4096 both work.** Generate one if needed: `gpg --full-generate-key`, then
+  `gpg --list-secret-keys --keyid-format=long` and note the 40-hex **fingerprint**.
+- Export `GPG_TTY` so gpg can prompt for your passphrase during signing (add to `~/.bashrc`):
+  ```
+  GPG_TTY=$(tty); export GPG_TTY
+  gpgconf --kill gpg-agent   # if the agent was already running
+  ```
+- **Publish your public key to BOTH keyservers**
+  ```
+  gpg --keyserver keyserver.ubuntu.com --send-keys YOUR_KEY_FINGERPRINT
+  gpg --keyserver keys.openpgp.org     --send-keys YOUR_KEY_FINGERPRINT
+  ```
+  > The Central Portal validates signatures against **keys.openpgp.org**. If the key is only on
+  > keyserver.ubuntu.com, the deployment fails with *"Could not find a public key by the key
+  > fingerprint."* keys.openpgp.org serves key material by fingerprint immediately on upload (no email
+  > verification needed for signature checks).
+- If `--send-keys` fails with "Network is unreachable": add `standard-resolver` to
+  `~/.gnupg/dirmngr.conf`, `killall dirmngr`, and retry.
+
+### gradle credentials
+Open `~/.gradle/gradle.properties` and add the Central Portal token:
+```
+sonatypeUsername=YOUR_CENTRAL_PORTAL_TOKEN_USERNAME
+sonatypePassword=YOUR_CENTRAL_PORTAL_TOKEN_PASSWORD
+```
+If you have more than one secret key, tell Gradle which to sign with (used by `useGpgCmd()`):
+```
+signing.gnupg.keyName=YOUR_KEY_FINGERPRINT
+```
+*(The GATK wiki's `signing.keyId` / `signing.password` / `signing.secretKeyRingFile` are the old
+keyring-based approach. They only apply if the build has NOT been migrated to `useGpgCmd()`.)*
+
+### Docker + dockerhub
+- Install Docker, start the daemon; verify `docker pull broadinstitute/gatk:latest` runs.
+- Ensure push access to `hub.docker.com/r/broadinstitute/gatk/` and
+  `us.gcr.io/broad-gatk/gatk` (join the `gatk-release` google group).
+- Enable "Experimental Features" in Docker settings.
+
+### gcloud
+- Install the Google Cloud SDK, authenticate, then:
+  ```
+  gcloud config set project broad-dsde-methods
+  gcloud auth configure-docker
+  ```
+
+---
+
+## Releasing GATK4
+
+### Before releasing
+- Confirm with other GATK devs it's a good time. Unstable tools/args marked `@BetaFeature`; unstable
+  additions to stable tools gated behind experimental args.
+- **All tests passing on master.** *(The wiki says "travis"; CI is now **GitHub Actions**.)* Note the
+  `conda` (python/R) CI job in particular — those tests are the last to be flaky.
+
+### Write the release notes (in advance)
+- GATK convention: a bulleted, grouped summary (New Tools / HaplotypeCaller / Mutect2 / Joint Calling /
+  GenomicsDB / Funcotator / CNV / SV / Enhancements / Bug Fixes / Dependencies). Use the template in the
+  GATK wiki.
+- Seed the list of changes:
+  ```
+  git log --no-merges '--pretty=format:%an %h %s' $(git describe --abbrev=0)..HEAD | sort | awk '{ print "* " $0; }'
+  ```
+- **NOTE:** You can also let GitHub auto-generate the per-PR "What's Changed" (with `@author in #PR`
+  attribution) and a "New Contributors" section via the **Generate release notes** button when drafting
+  the release, then hand-write the grouped highlights on top. (This is how Picard now does attribution.)
+
+### Prepare your clone
+```
+git checkout -f master     # save/stash uncommitted work first; `git diff HEAD` must be empty
+git pull --ff-only         # confirm top commit matches github master
+./gradlew clean
+```
+
+### Version number
+Four-part GATK scheme: `MAJOR.FEATURE.PATCH.BUGFIX` (e.g. `4.7.0.0`). The tag drives the build version.
+
+### Release to GitHub
+```
+git tag -sa VERSION_NUMBER          # signed; message can just be the version
+git push origin VERSION_NUMBER
+./gradlew clean bundle -Drelease=true   # produces build/gatk-VERSION.zip
+```
+Then: Releases → the new tag → **Edit/Draft release** → attach `build/gatk-VERSION.zip` → paste notes →
+**Publish**. Verify the release shows a non-source-code zip attached.
+
+> ** Signing/tag gotchas **
+> - **"Verified" badge:** for the tag to show Verified on GitHub, the **tagger email must be a real,
+>   verified email on your GitHub account that is also a uid on your signing key**. A
+>   `users.noreply.github.com` address **cannot** be verified for GPG. Set the signing key on the tag
+>   with `git -c user.email=<verified-email> tag -sa VERSION` if your default git email differs.
+> - **Email-privacy push block:** if your account has "Block command line pushes that expose my email",
+>   pushing a tag whose tagger is a real email is rejected. Either disable that setting for the push or
+>   accept an unverified (noreply) tag. You can't have both a Verified badge and the privacy block.
+> - **Re-signing:** re-pushing an identical tag object is a no-op ("Everything up-to-date"); to force a
+>   re-evaluation you must create a new tag object (`git tag -f -sa …`) and `git push -f`.
+
+### Release to Docker Hub
+- **Cloud build (preferred):**
+  ```
+  bash build_docker_remote.sh -e ${GITHUB_TAG} -r -d ${STAGING_DIR}   # STAGING_DIR must be empty/new
+  docker pull ${CLOUD_IMAGE_NAME}; docker run -it ${CLOUD_IMAGE_NAME}  # smoke test
+  bash scripts/docker/release_prebuilt_docker_image.sh "${CLOUD_IMAGE_NAME}" "${GITHUB_TAG}"
+  ```
+- **Local fallback:** `bash build_docker.sh -e ${GITHUB_TAG} -p -u -d ${STAGING_DIR}` (enter dockerhub
+  creds when prompted). Confirm the tag at hub.docker.com; add the image link to the release notes.
+
+### Release to Maven Central (Central Portal)
+- Requires the build migration above. Confirm `build.gradle` has **no SNAPSHOT dependencies** — if it
+  does, you can't release to Central; skip this section. *(GATK also consumes some snapshots from GAR /
+  `oss.sonatype.org/content/repositories/snapshots`; those are consumption repos, not the publish target.)*
+- Publish:
+  ```
+  ./gradlew clean publishAllPublicationsToCentralPortal -Drelease=true
+  ```
+  This builds, signs (via `useGpgCmd()`), and uploads the deployment. With `publishingType = "AUTOMATIC"`,
+  a successful validation **auto-publishes** — there is **no** manual "close then release" step (that was
+  OSSRH-only).
+- Monitor at https://central.sonatype.com → **Deployments**: `PENDING → VALIDATING → PUBLISHING →
+  PUBLISHED`. If **FAILED**, open it — most common cause is the signing key not on keys.openpgp.org.
+- Wait ~10–30 min for Central sync. Verify by navigating directly to the coordinates:
+  `https://repo1.maven.org/maven2/org/broadinstitute/gatk/VERSION/` (available before search indexes it).
+
+### Post-release tasks
+- **WDLs:** `bash scripts/publish_gatk_tool_wdls.sh GATK_VERSION`, then manually publish the new WDLs
+  from `gatk-tool-wdls` on Dockstore (my-workflows page).
+- **GATKDocs → website:**
+  ```
+  pip3 install requests markdown2
+  export GATKEMAIL=<from GATK secrets doc>; export GATKTOKEN=<from GATK secrets doc>
+  ./gradlew clean gatkDoc -Drelease=true
+  python3 GATK_Forum_Update_script_v1.py -V VERSION_OF_NEW_RELEASE -P build/docs/gatkdoc   # from GATKWebsiteScripts repo
+  ```
+  Then in Zendesk (guide admin → arrange content → tool index): move the new version to the top and move
+  the "Current" label to it.
+
+---
+
+## Quick checklist of details the GATK wiki currently omits / gets wrong
+1. **OSSRH is retired** — the wiki's `oss.sonatype.org` staging + "close/release/auto-drop" flow is dead;
+   `./gradlew publish` against it fails. Use the Central Portal.
+2. **GATK's `build.gradle` still targets dead OSSRH** — it needs the `com.gradleup.nmcp` migration
+   (like Picard/htsjdk) before Maven Central publish works.
+3. **Signing is modernized** — gpg2 + `useGpgCmd()`, ed25519 OK; the wiki's "install gpg1 / export
+   `secring.gpg` / `signing.secretKeyRingFile`" is stale (and gpg1 can't do ed25519).
+4. **Publish the key to keys.openpgp.org**, not just keyserver.ubuntu.com — Central validates there.
+5. **`GPG_TTY`** must be exported or signing fails with "Inappropriate ioctl for device".
+6. **Sonatype account/creds** are now a Central Portal **User Token**, not the JIRA account.
+7. **GitHub "Verified" tag** requires a real verified email = key uid; noreply can't verify; the
+   email-privacy setting blocks pushing a real-email tag.
+8. **`AUTOMATIC` publishing** — no manual close/release once migrated.
+9. **CI is GitHub Actions**, not travis.
+10. **GitHub "Generate release notes"** button gives per-PR attribution + New Contributors for free.
+
+---
+
+---
+
+---
+
+---
+# OLD INSTRUCTIONS (DELETE AFTER TESTING THE ABOVE):
+
 * [One-time setup tasks](#onetimesetup)
     * [Set up your sonatype account](#setup_sonatype)
     * [Set up your signing keys](#setup_signingkeys)
