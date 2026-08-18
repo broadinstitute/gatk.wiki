@@ -2,8 +2,7 @@
 
 This merges the GATK wiki's release steps with the details that are currently **missing or stale**
 in it — mostly around Maven Central publishing and GPG signing, which the GATK wiki still documents
-using the **retired** OSSRH system. Items marked **[ADDED]** or **[UPDATED — GATK wiki is stale]**
-are the gaps filled in from the Picard wiki and from a recent Picard release.
+using the **retired** OSSRH system.
 
 ## Updates from previous instructions
 > **Biggest gap up front:** OSSRH (`oss.sonatype.org`, `issues.sonatype.org`) was **retired in 2025**.
